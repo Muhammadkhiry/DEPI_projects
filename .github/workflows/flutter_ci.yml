@@ -11,6 +11,9 @@ on:
 jobs:
   flutter:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: smart_health_app
 
     steps:
       - name: Checkout code
