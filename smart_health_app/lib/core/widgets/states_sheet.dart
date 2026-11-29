@@ -35,9 +35,9 @@ class _SharedWidgetsStatesSheetState extends State<SharedWidgetsStatesSheet> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
         children: [
-          _SheetSection(
+          const _SheetSection(
             title: '01. SEARCH COMPONENT',
-            child: const AppSearchInput(),
+            child: AppSearchInput(),
           ),
           _SheetSection(
             title: '02. FILTER CHIPS',
