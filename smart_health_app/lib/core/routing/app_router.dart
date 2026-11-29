@@ -45,6 +45,8 @@ import '../widgets/smart_bottom_navigation_bar.dart';
 import '../widgets/states_sheet.dart';
 import 'routes.dart';
 
+import 'package:smart_health_app/features/medical_records/presentation/views/medical_records_view.dart';
+
 Widget _placeholder(String title) => Scaffold(
   appBar: AppBar(
     title: Text(title),
@@ -340,8 +342,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: Routes.medicalRecords,
-              builder: (context, state) =>
-                  _placeholder('Medical Records Vault'),
+              builder: (context, state) => const MedicalRecordsView(),
               routes: [
                 GoRoute(
                   path: 'scan-document',
