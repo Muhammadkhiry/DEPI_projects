@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-
+import 'package:smart_health_app/features/doctors/presentation/views/find_doctors_view.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_colors.dart';
 
 void main() {
-  runApp(const SmartHealthApp());
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: FindDoctorsScreen(),
+  ));
 }
 
 class SmartHealthApp extends StatelessWidget {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'doctor_details_view.dart';
 
 void main() {
   runApp(const FindDoctorsApp());
@@ -63,7 +64,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
   double _minRating = 4.0;
   bool _worksToday = true;
 
-  final List<String> _states = [
+  final List<String> _states = const [
     'Default',
     'Skeleton',
     'Empty',
@@ -137,6 +138,24 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
     }).toList();
   }
 
+  void _navigateToDetails(Doctor doctor) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DoctorProfileScreen(
+          name: doctor.name,
+          specialty: doctor.specialty,
+          clinic: doctor.clinic,
+          rating: doctor.rating,
+          fee: doctor.fee,
+          schedule: doctor.schedule,
+          reviewsCount: doctor.reviews,
+          imageUrl: doctor.imageUrl,
+        ),
+      ),
+    );
+  }
+
   void _openFilterSheet() {
     showModalBottomSheet(
       context: context,
@@ -150,7 +169,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
         double tempRating = _minRating;
         bool tempWorksToday = _worksToday;
 
-        final specialties = [
+        final specialties = const [
           'All Specialties',
           'Cardiology',
           'Neurology',
@@ -160,7 +179,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
           'Internal Medicine',
         ];
 
-        final ratings = [
+        final ratings = const [
           {'label': 'Any', 'value': 0.0},
           {'label': '3.5+', 'value': 3.5},
           {'label': '4.0+', 'value': 4.0},
@@ -771,197 +790,193 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
   }
 
   Widget _buildDoctorCard(Doctor doctor) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Image.network(
-                  doctor.imageUrl,
-                  width: 64,
-                  height: 64,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
+    return GestureDetector(
+      onTap: () => _navigateToDetails(doctor),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.network(
+                    doctor.imageUrl,
                     width: 64,
                     height: 64,
-                    color: Colors.teal.shade50,
-                    child: Icon(Icons.person, color: Colors.teal.shade800),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.teal.shade50,
+                      child: Icon(Icons.person, color: Colors.teal.shade800),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            doctor.name,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              doctor.name,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              doctor.isFavorite = !doctor.isFavorite;
-                            });
-                          },
-                          child: Icon(
-                            doctor.isFavorite
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: doctor.isFavorite
-                                ? Colors.red.shade700
-                                : Colors.grey.shade500,
-                            size: 22,
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                doctor.isFavorite = !doctor.isFavorite;
+                              });
+                            },
+                            child: Icon(
+                              doctor.isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: doctor.isFavorite
+                                  ? Colors.red.shade700
+                                  : Colors.grey.shade500,
+                              size: 22,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${doctor.specialty} · ${doctor.clinic}',
-                      style: TextStyle(
-                        color: Colors.grey.shade600,
-                        fontSize: 13,
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        const Icon(Icons.star, color: Colors.amber, size: 16),
-                        const SizedBox(width: 4),
-                        Text(
-                          doctor.rating.toStringAsFixed(1),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${doctor.specialty} · ${doctor.clinic}',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 13,
                         ),
-                        Text(
-                          ' (${doctor.reviews})',
-                          style: TextStyle(
-                            color: Colors.grey.shade500,
-                            fontSize: 12,
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          const Icon(Icons.star, color: Colors.amber, size: 16),
+                          const SizedBox(width: 4),
+                          Text(
+                            doctor.rating.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text('•', style: TextStyle(color: Colors.grey.shade400)),
-                        const SizedBox(width: 8),
-                        Icon(Icons.location_on_outlined,
-                            size: 15, color: Colors.grey.shade600),
-                        const SizedBox(width: 2),
-                        Text(
-                          '${doctor.distance} km away',
-                          style: TextStyle(
-                            color: Colors.grey.shade600,
-                            fontSize: 12,
+                          Text(
+                            ' (${doctor.reviews})',
+                            style: TextStyle(
+                              color: Colors.grey.shade500,
+                              fontSize: 12,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: Colors.blueGrey.shade50,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.calendar_today_outlined,
-                    size: 15, color: Colors.teal.shade800),
-                const SizedBox(width: 8),
-                Text(
-                  doctor.schedule,
-                  style: TextStyle(
-                    color: Colors.grey.shade700,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                          const SizedBox(width: 8),
+                          Text('•', style: TextStyle(color: Colors.grey.shade400)),
+                          const SizedBox(width: 8),
+                          Icon(Icons.location_on_outlined,
+                              size: 15, color: Colors.grey.shade600),
+                          const SizedBox(width: 2),
+                          Text(
+                            '${doctor.distance} km away',
+                            style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              RichText(
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'EGP ${doctor.fee}',
-                      style: TextStyle(
-                        color: Colors.teal.shade800,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextSpan(
-                      text: ' / visit',
-                      style: TextStyle(
-                        color: Colors.grey.shade500,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.blueGrey.shade50,
+                borderRadius: BorderRadius.circular(10),
               ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.teal.shade800,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+              child: Row(
+                children: [
+                  Icon(Icons.calendar_today_outlined,
+                      size: 15, color: Colors.teal.shade800),
+                  const SizedBox(width: 8),
+                  Text(
+                    doctor.schedule,
+                    style: TextStyle(
+                      color: Colors.grey.shade700,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'EGP ${doctor.fee}',
+                        style: TextStyle(
+                          color: Colors.teal.shade800,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: ' / visit',
+                        style: TextStyle(
+                          color: Colors.grey.shade500,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Booking appointment with ${doctor.name}'),
-                      backgroundColor: Colors.teal.shade800,
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal.shade800,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  );
-                },
-                child: const Row(
-                  children: [
-                    Text(
-                      'Book',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    SizedBox(width: 4),
-                    Icon(Icons.chevron_right, size: 18),
-                  ],
+                  ),
+                  onPressed: () => _navigateToDetails(doctor),
+                  child: const Row(
+                    children: [
+                      Text(
+                        'Book',
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      SizedBox(width: 4),
+                      Icon(Icons.chevron_right, size: 18),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
