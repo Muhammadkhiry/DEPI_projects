@@ -1,14 +1,52 @@
+// app_router.dart
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_health_app/core/config/app_config.dart';
+import 'package:smart_health_app/core/routing/auth_redirect.dart';
+import 'package:smart_health_app/core/services/auth_session.dart';
+import 'package:smart_health_app/core/services/service_locator.dart';
+import 'package:smart_health_app/core/utils/cache_helper.dart';
+import 'package:smart_health_app/features/auth/presentation/auth_cubit/auth_cubit.dart';
+import 'package:smart_health_app/features/auth/presentation/views/complete_profile_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/forgot_password_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/login_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/reset_sent_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/signup_view.dart';
+import 'package:smart_health_app/features/auth/presentation/views/splash_view.dart';
+import 'package:smart_health_app/features/auth/presentation/views/verify_email_view.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/donation_history_cubit/donation_history_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/donor_registration_cubit/donor_registration_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/models/blood_request_model.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/models/donor_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/models/request_details_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/request_blood_cubit/request_blood_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/donation_history_view.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/donor_registered_view.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/donor_registration_view.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/request_blood_view.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/request_details_page.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/views/request_success_view.dart';
 import 'package:smart_health_app/features/doctors/presentation/views/find_doctors_view.dart';
+import 'package:smart_health_app/features/home/presentation/views/emergency_view.dart';
+import 'package:smart_health_app/features/home/presentation/views/home_view.dart';
+import 'package:smart_health_app/features/home/presentation/views/notifications_view.dart';
 import 'package:smart_health_app/features/onboarding/presentation/views/onboarding_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/account_privacy_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/help_center_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/medical_info_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/notification_settings_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/personal_info_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/profile_view.dart';
+import 'package:smart_health_app/features/profile/presentation/views/terms_conditions_view.dart';
 
 import '../theme/app_colors.dart';
+import '../widgets/smart_bottom_navigation_bar.dart';
+import '../widgets/states_sheet.dart';
 import 'routes.dart';
+
+import 'package:smart_health_app/features/medical_records/presentation/views/medical_records_view.dart';
 
 Widget _placeholder(String title) => Scaffold(
   appBar: AppBar(
@@ -24,11 +62,70 @@ Widget _placeholder(String title) => Scaffold(
   ),
 );
 
+/// TEMP: launcher for the blood donation screens until the real
+/// Blood Donation Dashboard is designed. Delete it afterwards.
+class _BloodTempDashboard extends StatelessWidget {
+  const _BloodTempDashboard();
+
+  @override
+  Widget build(BuildContext context) {
+    const base = Routes.bloodDonation;
+    final items = <(String, String, Object?)>[
+      ('Request Blood', '$base/${Routes.requestBlood}', null),
+      ('Become a Donor', '$base/${Routes.donorRegistration}', null),
+      ('Donation History', '$base/${Routes.donationHistory}', null),
+      (
+        'Request Details (requester view)',
+        '$base/${Routes.requestDetails}',
+        const RequestDetailsArgs(requestId: '#REQ-90482', isOwner: true),
+      ),
+      (
+        'Request Details (donor view)',
+        '$base/${Routes.requestDetails}',
+        const RequestDetailsArgs(requestId: '#REQ-90482', isOwner: false),
+      ),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Blood Donation (temp)'),
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.white,
+      ),
+      body: ListView.separated(
+        itemCount: items.length,
+        separatorBuilder: (_, __) => const Divider(height: 1),
+        itemBuilder: (context, i) {
+          final item = items[i];
+          return ListTile(
+            title: Text(item.$1),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(item.$2, extra: item.$3),
+          );
+        },
+      ),
+    );
+  }
+}
+
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: Routes.onboarding,
+  // Re-run `redirect` whenever the user signs in/out or verifies the email.
+  refreshListenable: getIt<AuthSession>(),
+  redirect: (context, state) {
+    final session = getIt<AuthSession>();
+    return resolveRedirect(
+      location: state.matchedLocation,
+      isOnboardingSeen: CacheHelper.getBool(key: 'isOnboardingSeen'),
+      isLoggedIn: session.isLoggedIn,
+      isEmailVerified: session.isEmailVerified,
+      profileStatus: session.profileStatus,
+      bypassAuth: AppConfig.bypassAuth,
+    );
+  },
   routes: [
     // 1. Auth & Onboarding Flow
     GoRoute(
@@ -46,15 +143,27 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: Routes.resetSent,
-      builder: (context, state) => const ResetSentView(),
+      builder: (context, state) =>
+          ResetSentView(email: state.extra as String? ?? ''),
+    ),
+    GoRoute(
+      path: Routes.splash,
+      builder: (context, state) => const SplashView(),
+    ),
+    GoRoute(
+      path: Routes.publicTerms,
+      builder: (context, state) => const TermsConditionsView(),
     ),
     GoRoute(
       path: Routes.verifyEmail,
-      builder: (context, state) => _placeholder("VerifyEmailView"),
+      builder: (context, state) => const VerifyEmailView(),
     ),
     GoRoute(
       path: Routes.completeProfile,
-      builder: (context, state) => _placeholder("CompleteProfileView") //const CompleteProfileView(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<AuthCubit>(),
+        child: const CompleteProfileView(),
+      ),
     ),
 
     // 2. Main 5-Tab Shell Navigation
@@ -62,39 +171,9 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state, navigationShell) {
         return Scaffold(
           body: navigationShell,
-          bottomNavigationBar: BottomNavigationBar(
+          bottomNavigationBar: SmartBottomNavigationBar(
             currentIndex: navigationShell.currentIndex,
             onTap: (index) => navigationShell.goBranch(index),
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.textMuted,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined),
-                activeIcon: Icon(Icons.home),
-                label: 'Home',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.medical_services_outlined),
-                activeIcon: Icon(Icons.medical_services),
-                label: 'Doctors',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.bloodtype_outlined),
-                activeIcon: Icon(Icons.bloodtype),
-                label: 'Blood',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.folder_outlined),
-                activeIcon: Icon(Icons.folder),
-                label: 'Records',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline),
-                activeIcon: Icon(Icons.person),
-                label: 'Profile',
-              ),
-            ],
           ),
         );
       },
@@ -104,11 +183,11 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: Routes.home,
-              builder: (context, state) => _placeholder('Home Dashboard'),
+              builder: (context, state) => const HomeView(),
               routes: [
                 GoRoute(
                   path: 'notifications',
-                  builder: (context, state) => _placeholder('Notifications'),
+                  builder: (context, state) => const NotificationsView(),
                 ),
                 GoRoute(
                   path: 'search-global',
@@ -116,8 +195,11 @@ final GoRouter appRouter = GoRouter(
                 ),
                 GoRoute(
                   path: 'emergency',
-                  builder: (context, state) =>
-                      _placeholder('Emergency Support'),
+                  builder: (context, state) => const EmergencyNumbersView(),
+                ),
+                GoRoute(
+                  path: 'shared-states',
+                  builder: (context, state) => const SharedWidgetsStatesSheet(),
                 ),
                 GoRoute(
                   path: 'banner-details',
@@ -132,6 +214,7 @@ final GoRouter appRouter = GoRouter(
             ),
           ],
         ),
+
         // Tab 2: Doctors
         StatefulShellBranch(
           routes: [
@@ -180,45 +263,87 @@ final GoRouter appRouter = GoRouter(
             ),
           ],
         ),
+
         // Tab 3: Blood Donation
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: Routes.bloodDonation,
-              builder: (context, state) =>
-                  _placeholder('Blood Donation Dashboard'),
+              // TEMP launcher. Replace with the real dashboard later.
+              builder: (context, state) => const _BloodTempDashboard(),
               routes: [
                 GoRoute(
                   path: 'find-donors',
                   builder: (context, state) => _placeholder('Find Donors'),
                 ),
+
+                // --- Request Blood (2 steps) + confirmation ---
                 GoRoute(
-                  path: 'request-blood',
-                  builder: (context, state) => _placeholder('Create Request'),
+                  path: Routes.requestBlood,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => RequestBloodCubit(),
+                    child: const RequestBloodView(),
+                  ),
+                  routes: [
+                    GoRoute(
+                      path: Routes.requestSuccess,
+                      builder: (context, state) => RequestSuccessView(
+                        request: state.extra as BloodRequestModel,
+                      ),
+                    ),
+                  ],
                 ),
+
+                // --- Request Details (requester / donor view) ---
                 GoRoute(
-                  path: 'request-details',
-                  builder: (context, state) => _placeholder('Request Details'),
+                  path: Routes.requestDetails,
+                  builder: (context, state) => RequestDetailsPage(
+                    args:
+                        (state.extra as RequestDetailsArgs?) ??
+                        // fallback so it opens without arguments while testing
+                        const RequestDetailsArgs(
+                          requestId: '#REQ-90482',
+                          isOwner: true,
+                        ),
+                  ),
                 ),
+
+                // --- Donor registration (2 steps) + registered ---
                 GoRoute(
-                  path: 'donor-profile',
-                  builder: (context, state) => _placeholder('Donor Profile'),
+                  path: Routes.donorRegistration,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => DonorRegistrationCubit(),
+                    child: const DonorRegistrationView(),
+                  ),
+                  routes: [
+                    GoRoute(
+                      path: Routes.donorRegistered,
+                      builder: (context, state) => DonorRegisteredView(
+                        profile: state.extra as DonorProfileModel,
+                      ),
+                    ),
+                  ],
                 ),
+
+                // --- Donation history ---
                 GoRoute(
-                  path: 'donation-history',
-                  builder: (context, state) => _placeholder('Donation History'),
+                  path: Routes.donationHistory,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => DonationHistoryCubit()..load(),
+                    child: const DonationHistoryView(),
+                  ),
                 ),
               ],
             ),
           ],
         ),
+
         // Tab 4: Records
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: Routes.medicalRecords,
-              builder: (context, state) =>
-                  _placeholder('Medical Records Vault'),
+              builder: (context, state) => const MedicalRecordsView(),
               routes: [
                 GoRoute(
                   path: 'scan-document',
@@ -227,6 +352,10 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: 'record-details',
                   builder: (context, state) => _placeholder('Record Details'),
+                ),
+                GoRoute(
+                  path: 'review-document',
+                  builder: (context, state) => _placeholder('Review Document'),
                 ),
                 GoRoute(
                   path: 'upload-prescription',
@@ -242,37 +371,43 @@ final GoRouter appRouter = GoRouter(
             ),
           ],
         ),
+
         // Tab 5: Profile
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: Routes.profile,
-              builder: (context, state) => _placeholder("ProfileView") ,//const ProfileView(),
+              builder: (context, state) => const ProfileView(),
               routes: [
                 GoRoute(
-                  path: 'personal-info',
-                  builder: (context, state) =>_placeholder("PersonalInfoView") // const PersonalInfoView(),
+                  path: Routes.personalInfo,
+                  builder: (context, state) => BlocProvider(
+                    create: (context) => getIt<AuthCubit>(),
+                    child: const PersonalInfoView(),
+                  ),
                 ),
                 GoRoute(
-                  path: 'medical-info',
-                  builder: (context, state) =>_placeholder("MedicalInfoView") // const MedicalInfoView(),
+                  path: Routes.medicalInfo,
+                  builder: (context, state) => BlocProvider(
+                    create: (context) => getIt<AuthCubit>(),
+                    child: const MedicalInfoView(),
+                  ),
                 ),
                 GoRoute(
-                  path: 'notification-settings',
-                  builder: (context, state) =>_placeholder("NotificationSettingsView") // const NotificationSettingsView(),
+                  path: Routes.notificationSettings,
+                  builder: (context, state) => const NotificationSettingsView(),
                 ),
                 GoRoute(
-                  path: 'account-privacy',
-                  builder: (context, state) =>_placeholder("AccountPrivacyView") // const AccountPrivacyView(),
+                  path: Routes.accountPrivacy,
+                  builder: (context, state) => const AccountPrivacyView(),
                 ),
                 GoRoute(
-                  path: 'help-center',
-                  builder: (context, state) => _placeholder('Help Center'),
+                  path: Routes.helpCenter,
+                  builder: (context, state) => const HelpCenterView(),
                 ),
                 GoRoute(
-                  path: 'terms-conditions',
-                  builder: (context, state) =>
-                      _placeholder('Terms & Conditions'),
+                  path: Routes.termsConditions,
+                  builder: (context, state) => const TermsConditionsView(),
                 ),
               ],
             ),
