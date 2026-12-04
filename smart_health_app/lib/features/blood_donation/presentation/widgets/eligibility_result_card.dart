@@ -20,8 +20,7 @@ class EligibilityResultCard extends StatelessWidget {
       color = AppColors.textMuted;
       icon = Icons.hourglass_empty;
       title = 'Your result will appear here';
-      message =
-          'Fill in your blood type, weight and last donation date to get an instant assessment.';
+      message = 'Fill in your blood type, weight and last donation date to get an instant assessment.';
     } else {
       title = r.title;
       message = r.message;
@@ -54,9 +53,13 @@ class EligibilityResultCard extends StatelessWidget {
               Icon(icon, color: color),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(title,
-                    style: AppTextStyles.bodyLarge
-                        .copyWith(fontWeight: FontWeight.w700, color: color)),
+                child: Text(
+                  title,
+                  style: AppTextStyles.bodyLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
               ),
             ],
           ),
@@ -64,11 +67,14 @@ class EligibilityResultCard extends StatelessWidget {
           Text(message, style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
           if (r?.nextEligibleDate != null) ...[
             const SizedBox(height: 8),
-            Text('Next eligible date: ${DateFormatter.long(r!.nextEligibleDate!)}',
-                style: AppTextStyles.bodyMedium.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textDark)),
+            Text(
+              'Next eligible date: ${DateFormatter.long(r!.nextEligibleDate!)}',
+              style: AppTextStyles.bodyMedium.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textDark,
+              ),
+            ),
           ],
           if (r?.status == EligibilityStatus.eligible) ...[
             const SizedBox(height: 10),
@@ -76,11 +82,14 @@ class EligibilityResultCard extends StatelessWidget {
               children: [
                 Icon(Icons.event_available, size: 16, color: color),
                 const SizedBox(width: 6),
-                Text('Ready for Step 2 slot reservation',
-                    style: AppTextStyles.bodyMedium.copyWith(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: color)),
+                Text(
+                  'Ready for Step 2 slot reservation',
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
               ],
             ),
           ],

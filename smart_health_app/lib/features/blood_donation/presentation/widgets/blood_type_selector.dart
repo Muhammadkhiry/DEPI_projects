@@ -13,7 +13,14 @@ class BloodTypeSelector extends StatelessWidget {
   });
 
   static const List<String> types = [
-    'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-',
+    'A+',
+    'A-',
+    'B+',
+    'B-',
+    'AB+',
+    'AB-',
+    'O+',
+    'O-',
   ];
 
   @override

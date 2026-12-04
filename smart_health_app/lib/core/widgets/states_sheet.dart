@@ -93,10 +93,7 @@ class _SharedWidgetsStatesSheetState extends State<SharedWidgetsStatesSheet> {
             title: '05. BUTTON STATES',
             child: Column(
               children: [
-                CustomButton(
-                  text: 'Primary Filled',
-                  onPressed: () {},
-                ),
+                CustomButton(text: 'Primary Filled', onPressed: () {}),
                 const SizedBox(height: 10),
                 CustomButton(
                   text: 'Outlined',

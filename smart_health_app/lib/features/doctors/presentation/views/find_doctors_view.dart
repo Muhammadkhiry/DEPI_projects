@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'doctor_details_view.dart';
 
 void main() {
@@ -69,7 +70,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
     'Skeleton',
     'Empty',
     'Error',
-    'Offline'
+    'Offline',
   ];
 
   final List<Doctor> _doctors = [
@@ -82,7 +83,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
       distance: 0.8,
       schedule: 'Sun to Thu · 09:00 to 17:00',
       fee: 600,
-      imageUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300',
+      imageUrl:
+          'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300',
       isFavorite: false,
     ),
     Doctor(
@@ -94,7 +96,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
       distance: 1.4,
       schedule: 'Sun to Thu · 09:00 to 17:00',
       fee: 700,
-      imageUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300',
+      imageUrl:
+          'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300',
       isFavorite: false,
     ),
     Doctor(
@@ -106,7 +109,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
       distance: 2.1,
       schedule: 'Sun to Thu · 09:00 to 17:00',
       fee: 450,
-      imageUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300',
+      imageUrl:
+          'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300',
       isFavorite: true,
     ),
     Doctor(
@@ -118,7 +122,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
       distance: 3.5,
       schedule: 'Sun to Thu · 09:00 to 17:00',
       fee: 550,
-      imageUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300',
+      imageUrl:
+          'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300',
       isFavorite: false,
     ),
   ];
@@ -127,12 +132,13 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
     return _doctors.where((doc) {
       final matchesSearch =
           doc.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-              doc.specialty.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-              doc.clinic.toLowerCase().contains(_searchQuery.toLowerCase());
-      final matchesSpecialty = _selectedSpecialty == 'All Specialties' ||
-          doc.specialty
-              .toLowerCase()
-              .contains(_selectedSpecialty.toLowerCase().substring(0, 4));
+          doc.specialty.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          doc.clinic.toLowerCase().contains(_searchQuery.toLowerCase());
+      final matchesSpecialty =
+          _selectedSpecialty == 'All Specialties' ||
+          doc.specialty.toLowerCase().contains(
+            _selectedSpecialty.toLowerCase().substring(0, 4),
+          );
       final matchesRating = doc.rating >= _minRating;
       return matchesSearch && matchesSpecialty && matchesRating;
     }).toList();
@@ -169,7 +175,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
         double tempRating = _minRating;
         bool tempWorksToday = _worksToday;
 
-        final specialties = const [
+        const specialties = [
           'All Specialties',
           'Cardiology',
           'Neurology',
@@ -179,7 +185,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
           'Internal Medicine',
         ];
 
-        final ratings = const [
+        const ratings = [
           {'label': 'Any', 'value': 0.0},
           {'label': '3.5+', 'value': 3.5},
           {'label': '4.0+', 'value': 4.0},
@@ -224,7 +230,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                       const SizedBox(width: 10),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.teal.shade50,
                           borderRadius: BorderRadius.circular(12),
@@ -289,7 +297,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 9),
+                            horizontal: 14,
+                            vertical: 9,
+                          ),
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? Colors.teal.shade800
@@ -300,8 +310,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               if (isSelected) ...[
-                                const Icon(Icons.check,
-                                    size: 16, color: Colors.white),
+                                const Icon(
+                                  Icons.check,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
                                 const SizedBox(width: 6),
                               ],
                               Text(
@@ -323,10 +336,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                   const SizedBox(height: 20),
                   const Text(
                     'Minimum Rating',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -340,7 +350,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 8),
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? Colors.teal.shade800
@@ -376,10 +388,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                   const SizedBox(height: 20),
                   const Text(
                     'Availability & Working Hours',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Container(
@@ -396,8 +405,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                             color: Colors.teal.shade50,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(Icons.calendar_today_outlined,
-                              color: Colors.teal.shade800, size: 20),
+                          child: Icon(
+                            Icons.calendar_today_outlined,
+                            color: Colors.teal.shade800,
+                            size: 20,
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -511,8 +523,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
           Stack(
             children: [
               IconButton(
-                icon: const Icon(Icons.notifications_none_rounded,
-                    color: Colors.black87, size: 26),
+                icon: const Icon(
+                  Icons.notifications_none_rounded,
+                  color: Colors.black87,
+                  size: 26,
+                ),
                 onPressed: () {},
               ),
               Positioned(
@@ -534,8 +549,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
             child: CircleAvatar(
               radius: 18,
               backgroundColor: Colors.teal.shade800,
-              child: const Icon(Icons.person_outline,
-                  color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.person_outline,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
           ),
         ],
@@ -566,8 +584,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         color: selected
                             ? Colors.teal.shade800
                             : Colors.grey.shade600,
-                        fontWeight:
-                            selected ? FontWeight.bold : FontWeight.w500,
+                        fontWeight: selected
+                            ? FontWeight.bold
+                            : FontWeight.w500,
                         fontSize: 13,
                       ),
                     ),
@@ -595,7 +614,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                       decoration: InputDecoration(
                         hintText: 'Search doctors, specialties, clinics...',
                         hintStyle: TextStyle(
-                            color: Colors.grey.shade400, fontSize: 14),
+                          color: Colors.grey.shade400,
+                          fontSize: 14,
+                        ),
                         border: InputBorder.none,
                       ),
                     ),
@@ -608,8 +629,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         color: Colors.teal.shade50,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(Icons.tune,
-                          color: Colors.teal.shade800, size: 20),
+                      child: Icon(
+                        Icons.tune,
+                        color: Colors.teal.shade800,
+                        size: 20,
+                      ),
                     ),
                   ),
                 ],
@@ -638,7 +662,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                               ? 'Specialty'
                               : _selectedSpecialty,
                           style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w500),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         const SizedBox(width: 4),
                         const Icon(Icons.keyboard_arrow_down, size: 18),
@@ -662,7 +688,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         Text(
                           'Rating ${_minRating > 0 ? '${_minRating.toStringAsFixed(0)}+' : 'Any'}',
                           style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w600),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ],
                     ),
@@ -711,8 +739,10 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                   style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
@@ -724,7 +754,9 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                       Text(
                         'Nearest',
                         style: TextStyle(
-                            fontSize: 13, fontWeight: FontWeight.w600),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
@@ -882,10 +914,16 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          Text('•', style: TextStyle(color: Colors.grey.shade400)),
+                          Text(
+                            '•',
+                            style: TextStyle(color: Colors.grey.shade400),
+                          ),
                           const SizedBox(width: 8),
-                          Icon(Icons.location_on_outlined,
-                              size: 15, color: Colors.grey.shade600),
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 15,
+                            color: Colors.grey.shade600,
+                          ),
                           const SizedBox(width: 2),
                           Text(
                             '${doctor.distance} km away',
@@ -911,8 +949,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.calendar_today_outlined,
-                      size: 15, color: Colors.teal.shade800),
+                  Icon(
+                    Icons.calendar_today_outlined,
+                    size: 15,
+                    color: Colors.teal.shade800,
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     doctor.schedule,
@@ -955,8 +996,10 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                     backgroundColor: Colors.teal.shade800,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 10,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1006,17 +1049,11 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
               children: [
                 const Text(
                   'Emergency situation?',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 Text(
                   'Call fast medical triage',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
                 ),
               ],
             ),

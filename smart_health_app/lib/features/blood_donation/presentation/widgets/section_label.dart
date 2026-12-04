@@ -7,7 +7,12 @@ class SectionLabel extends StatelessWidget {
   final bool required;
   final Widget? trailing;
 
-  const SectionLabel(this.text, {super.key, this.required = false, this.trailing});
+  const SectionLabel(
+    this.text, {
+    super.key,
+    this.required = false,
+    this.trailing,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +22,10 @@ class SectionLabel extends StatelessWidget {
         Text.rich(
           TextSpan(
             text: text,
-            style: AppTextStyles.bodyLarge
-                .copyWith(fontWeight: FontWeight.w700, fontSize: 15),
+            style: AppTextStyles.bodyLarge.copyWith(
+              fontWeight: FontWeight.w700,
+              fontSize: 15,
+            ),
             children: [
               if (required)
                 const TextSpan(

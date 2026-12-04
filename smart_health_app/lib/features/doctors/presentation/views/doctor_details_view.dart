@@ -27,8 +27,7 @@ class DoctorProfileScreen extends StatefulWidget {
     this.reviewsCount = 128,
     this.experienceYears = 12,
     this.patientsCount = '4.8k+',
-    this.about =
-        'Senior consultant specializing in accurate diagnosis, evidence-based treatment plans, and compassionate follow-up care.',
+    this.about = 'Senior consultant specializing in accurate diagnosis, evidence-based treatment plans, and compassionate follow-up care.',
     this.imageUrl =
         'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300',
     this.reviews = const [
@@ -54,7 +53,12 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
   bool _isFavorite = false;
   bool _showAllAbout = false;
 
-  final List<String> _tabs = const ['Default', 'Loading', 'Not Found', 'Offline'];
+  final List<String> _tabs = const [
+    'Default',
+    'Loading',
+    'Not Found',
+    'Offline',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -106,10 +110,13 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                         Text(
                           _tabs[index],
                           style: TextStyle(
-                            color: selected ? Colors.white : Colors.grey.shade700,
+                            color: selected
+                                ? Colors.white
+                                : Colors.grey.shade700,
                             fontSize: 12,
-                            fontWeight:
-                                selected ? FontWeight.bold : FontWeight.w500,
+                            fontWeight: selected
+                                ? FontWeight.bold
+                                : FontWeight.w500,
                           ),
                         ),
                       ],
@@ -232,8 +239,10 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                 backgroundColor: Colors.teal.shade800,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 13,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -427,8 +436,9 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           Text(
             widget.about,
             maxLines: _showAllAbout ? null : 3,
-            overflow:
-                _showAllAbout ? TextOverflow.visible : TextOverflow.ellipsis,
+            overflow: _showAllAbout
+                ? TextOverflow.visible
+                : TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 13,
               height: 1.5,
@@ -465,8 +475,11 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.apartment_outlined,
-                  color: Colors.teal.shade800, size: 20),
+              Icon(
+                Icons.apartment_outlined,
+                color: Colors.teal.shade800,
+                size: 20,
+              ),
               const SizedBox(width: 8),
               const Text(
                 'Practice & Facility',
@@ -482,8 +495,11 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.location_on_outlined,
-                  color: Colors.teal.shade800, size: 18),
+              Icon(
+                Icons.location_on_outlined,
+                color: Colors.teal.shade800,
+                size: 18,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(
@@ -500,8 +516,10 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                     const SizedBox(height: 2),
                     Text(
                       widget.address,
-                      style:
-                          TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey.shade600,
+                      ),
                     ),
                   ],
                 ),
@@ -534,8 +552,11 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                   color: Colors.red.shade700,
                   shape: BoxShape.circle,
                 ),
-                child:
-                    const Icon(Icons.location_on, color: Colors.white, size: 20),
+                child: const Icon(
+                  Icons.location_on,
+                  color: Colors.white,
+                  size: 20,
+                ),
               ),
             ),
           ),
@@ -579,8 +600,11 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
               color: Colors.teal.shade50,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(Icons.payments_outlined,
-                color: Colors.teal.shade800, size: 22),
+            child: Icon(
+              Icons.payments_outlined,
+              color: Colors.teal.shade800,
+              size: 22,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

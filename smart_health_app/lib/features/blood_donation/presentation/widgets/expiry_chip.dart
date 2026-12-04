@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
+
 import 'dart:async';
 
 import 'package:smart_health_app/features/blood_donation/presentation/utils/time_helpers.dart';
@@ -22,7 +23,9 @@ class _ExpiryChipState extends State<ExpiryChip> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(
-        const Duration(seconds: 30), (_) => mounted ? setState(() {}) : null);
+      const Duration(seconds: 30),
+      (_) => mounted ? setState(() {}) : null,
+    );
   }
 
   @override
@@ -38,15 +41,19 @@ class _ExpiryChipState extends State<ExpiryChip> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.timer_outlined,
-            size: 14, color: expired ? AppColors.textMuted : AppColors.secondary),
+        Icon(
+          Icons.timer_outlined,
+          size: 14,
+          color: expired ? AppColors.textMuted : AppColors.secondary,
+        ),
         const SizedBox(width: 4),
         Text(
           expired ? 'Closed' : 'Expires in $left',
           style: AppTextStyles.bodyMedium.copyWith(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textDark),
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textDark,
+          ),
         ),
       ],
     );

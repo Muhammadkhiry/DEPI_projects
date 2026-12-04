@@ -57,58 +57,58 @@ class AppStatusChip extends StatelessWidget {
   final IconData? icon;
 
   factory AppStatusChip.upcoming() => const AppStatusChip(
-        label: 'Upcoming',
-        color: Color(0xFF2D777A),
-        icon: Icons.circle,
-      );
+    label: 'Upcoming',
+    color: Color(0xFF2D777A),
+    icon: Icons.circle,
+  );
 
   factory AppStatusChip.completed() => const AppStatusChip(
-        label: 'Completed',
-        color: Color(0xFF307849),
-        icon: Icons.check_circle,
-      );
+    label: 'Completed',
+    color: Color(0xFF307849),
+    icon: Icons.check_circle,
+  );
 
   factory AppStatusChip.cancelled() => const AppStatusChip(
-        label: 'Cancelled',
-        color: Color(0xFF626D70),
-        icon: Icons.circle,
-      );
+    label: 'Cancelled',
+    color: Color(0xFF626D70),
+    icon: Icons.circle,
+  );
 
   factory AppStatusChip.critical() => const AppStatusChip(
-        label: 'Critical',
-        color: AppColors.secondary,
-        icon: Icons.warning,
-      );
+    label: 'Critical',
+    color: AppColors.secondary,
+    icon: Icons.warning,
+  );
 
   factory AppStatusChip.urgent() => const AppStatusChip(
-        label: 'Urgent',
-        color: Color(0xFFB33D49),
-        icon: Icons.circle,
-      );
+    label: 'Urgent',
+    color: Color(0xFFB33D49),
+    icon: Icons.circle,
+  );
 
   factory AppStatusChip.scheduled() => const AppStatusChip(
-        label: 'Scheduled',
-        color: Color(0xFFB17A1E),
-        icon: Icons.schedule,
-      );
+    label: 'Scheduled',
+    color: Color(0xFFB17A1E),
+    icon: Icons.schedule,
+  );
 
   factory AppStatusChip.offered() => const AppStatusChip(
-        label: 'Offered',
-        color: Color(0xFF2D777A),
-        icon: Icons.circle,
-      );
+    label: 'Offered',
+    color: Color(0xFF2D777A),
+    icon: Icons.circle,
+  );
 
   factory AppStatusChip.accepted() => const AppStatusChip(
-        label: 'Accepted',
-        color: Color(0xFF307849),
-        icon: Icons.check,
-      );
+    label: 'Accepted',
+    color: Color(0xFF307849),
+    icon: Icons.check,
+  );
 
   factory AppStatusChip.donated() => const AppStatusChip(
-        label: 'Donated',
-        color: AppColors.secondary,
-        icon: Icons.favorite,
-      );
+    label: 'Donated',
+    color: AppColors.secondary,
+    icon: Icons.favorite,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -197,9 +197,7 @@ class AppFilterChip extends StatelessWidget {
         color: selected ? AppColors.white : AppColors.textDark,
         fontWeight: FontWeight.w500,
       ),
-      side: BorderSide(
-        color: selected ? AppColors.primary : AppColors.border,
-      ),
+      side: BorderSide(color: selected ? AppColors.primary : AppColors.border),
       shape: const StadiumBorder(),
       showCheckmark: false,
     );
@@ -223,8 +221,9 @@ class AppConfirmDialog {
         backgroundColor: AppColors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: CircleAvatar(
-          backgroundColor: (destructive ? AppColors.secondary : AppColors.primary)
-              .withValues(alpha: 0.10),
+          backgroundColor:
+              (destructive ? AppColors.secondary : AppColors.primary)
+                  .withValues(alpha: 0.10),
           child: Icon(
             destructive ? Icons.warning_amber_rounded : Icons.help_outline,
             color: destructive ? AppColors.secondary : AppColors.primary,
@@ -240,8 +239,9 @@ class AppConfirmDialog {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  destructive ? AppColors.secondary : AppColors.primary,
+              backgroundColor: destructive
+                  ? AppColors.secondary
+                  : AppColors.primary,
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(confirmText),

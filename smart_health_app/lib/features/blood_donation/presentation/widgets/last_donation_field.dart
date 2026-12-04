@@ -57,8 +57,10 @@ class LastDonationField extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.calendar_month_outlined,
-                      color: AppColors.primary),
+                  const Icon(
+                    Icons.calendar_month_outlined,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -68,21 +70,28 @@ class LastDonationField extends StatelessWidget {
                           date == null
                               ? 'Select date'
                               : DateFormatter.long(date!),
-                          style: AppTextStyles.bodyLarge
-                              .copyWith(fontWeight: FontWeight.w700),
+                          style: AppTextStyles.bodyLarge.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         if (hint != null)
-                          Text(hint,
-                              style: AppTextStyles.bodyMedium.copyWith(
-                                  fontSize: 12,
-                                  color: eligible
-                                      ? AppColors.primary
-                                      : const Color(0xFFE08A00))),
+                          Text(
+                            hint,
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              fontSize: 12,
+                              color: eligible
+                                  ? AppColors.primary
+                                  : const Color(0xFFE08A00),
+                            ),
+                          ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.edit_calendar_outlined,
-                      size: 20, color: AppColors.textMuted),
+                  const Icon(
+                    Icons.edit_calendar_outlined,
+                    size: 20,
+                    color: AppColors.textMuted,
+                  ),
                 ],
               ),
             ),

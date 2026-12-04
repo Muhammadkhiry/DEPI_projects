@@ -81,15 +81,16 @@ class HomeView extends StatelessWidget {
               hintText: 'Search doctors, clinics, tests...',
               onSubmitted: (value) {
                 if (value.trim().isNotEmpty) {
-                  context.push('/home/search-global?q=${Uri.encodeComponent(value.trim())}');
+                  context.push(
+                    '/home/search-global?q=${Uri.encodeComponent(value.trim())}',
+                  );
                 }
               },
-              onFilterTap: () => AppToast.show(context, 'Search filters are coming soon.'),
+              onFilterTap: () =>
+                  AppToast.show(context, 'Search filters are coming soon.'),
             ),
             const SizedBox(height: 18),
-            _EmergencyBanner(
-              onTap: () => EmergencyNumbersSheet.show(context),
-            ),
+            _EmergencyBanner(onTap: () => EmergencyNumbersSheet.show(context)),
             const SizedBox(height: 23),
             AppSectionHeader(
               title: 'Quick Services',
@@ -147,7 +148,8 @@ class HomeView extends StatelessWidget {
             const AppSectionHeader(title: 'Blood Donation'),
             const SizedBox(height: 11),
             _BloodDonationCard(
-              onTap: () => context.push('/bloodDonation/request-details?role=donor'),
+              onTap: () =>
+                  context.push('/bloodDonation/request-details?role=donor'),
             ),
           ],
         ),
@@ -207,7 +209,11 @@ class _EmergencyBanner extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 17),
+              const Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.white,
+                size: 17,
+              ),
             ],
           ),
         ),
@@ -304,7 +310,10 @@ class _UpcomingAppointmentCard extends StatelessWidget {
                     SizedBox(height: 3),
                     Text(
                       'Cardiology Consultation',
-                      style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),

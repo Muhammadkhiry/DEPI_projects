@@ -18,9 +18,7 @@ class AccountPrivacyView extends StatelessWidget {
     final email = getIt<AuthSession>().email;
     if (email == null) return;
 
-    final result = await getIt<AuthRepo>().sendPasswordResetEmail(
-      email: email,
-    );
+    final result = await getIt<AuthRepo>().sendPasswordResetEmail(email: email);
     messenger.showSnackBar(
       SnackBar(
         content: Text(

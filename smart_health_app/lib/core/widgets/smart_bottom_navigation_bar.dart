@@ -68,8 +68,8 @@ class SmartBottomNavigationBar extends StatelessWidget {
                         color: isSelected
                             ? color
                             : (index == 2
-                                ? AppColors.secondary
-                                : AppColors.textMuted),
+                                  ? AppColors.secondary
+                                  : AppColors.textMuted),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -80,8 +80,9 @@ class SmartBottomNavigationBar extends StatelessWidget {
                       style: TextStyle(
                         color: isSelected ? color : AppColors.textMuted,
                         fontSize: 10.5,
-                        fontWeight:
-                            isSelected ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                       ),
                     ),
                   ],

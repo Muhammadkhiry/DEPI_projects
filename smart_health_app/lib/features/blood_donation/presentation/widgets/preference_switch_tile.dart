@@ -43,12 +43,18 @@ class PreferenceSwitchTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: AppTextStyles.bodyLarge
-                        .copyWith(fontWeight: FontWeight.w700, fontSize: 14)),
+                Text(
+                  title,
+                  style: AppTextStyles.bodyLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
                 const SizedBox(height: 3),
-                Text(subtitle,
-                    style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
+                Text(
+                  subtitle,
+                  style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+                ),
               ],
             ),
           ),

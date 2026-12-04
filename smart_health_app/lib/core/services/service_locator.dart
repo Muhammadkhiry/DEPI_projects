@@ -14,10 +14,14 @@ void setupServiceLocator() {
     getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   }
   if (!getIt.isRegistered<FirebaseFirestore>()) {
-    getIt.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
+    getIt.registerLazySingleton<FirebaseFirestore>(
+      () => FirebaseFirestore.instance,
+    );
   }
   if (!getIt.isRegistered<FirebaseStorage>()) {
-    getIt.registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance);
+    getIt.registerLazySingleton<FirebaseStorage>(
+      () => FirebaseStorage.instance,
+    );
   }
 
   if (!getIt.isRegistered<AuthSession>()) {

@@ -116,7 +116,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
               ),
               const SizedBox(height: 10),
               const Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 12.0),
+                padding: EdgeInsets.symmetric(horizontal: 12.0),
                 child: Text(
                   'Tap the link we sent, then come back here to continue setting up your account.',
                   style: AppTextStyles.bodyMedium,

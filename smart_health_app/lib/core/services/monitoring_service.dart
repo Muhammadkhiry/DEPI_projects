@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -31,7 +32,9 @@ abstract class MonitoringService {
     FlutterError.onError = (details) {
       FlutterError.presentError(details); // keep the console output
       if (_collect) {
-        unawaited(FirebaseCrashlytics.instance.recordFlutterFatalError(details));
+        unawaited(
+          FirebaseCrashlytics.instance.recordFlutterFatalError(details),
+        );
       }
     };
 

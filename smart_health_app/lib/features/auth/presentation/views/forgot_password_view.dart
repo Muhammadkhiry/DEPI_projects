@@ -58,7 +58,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     final email = _emailController.text.trim();
     final error = AppValidators.validateEmail(email);
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
       return;
     }
     _authCubit.sendPasswordReset(email: email);
@@ -110,7 +111,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               ),
               const SizedBox(height: 10),
               const Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 16.0),
+                padding: EdgeInsets.symmetric(horizontal: 16.0),
                 child: Text(
                   "Enter the email associated with your account and we'll send you a secure link to reset your password.",
                   style: AppTextStyles.bodyMedium,

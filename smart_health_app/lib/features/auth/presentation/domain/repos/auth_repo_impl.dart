@@ -110,7 +110,9 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, void>> deleteAccount({required String password}) async {
+  Future<Either<Failure, void>> deleteAccount({
+    required String password,
+  }) async {
     try {
       final user = firebaseAuth.currentUser;
       final email = user?.email;

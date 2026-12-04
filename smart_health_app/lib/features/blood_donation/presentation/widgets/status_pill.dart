@@ -6,10 +6,10 @@ import 'package:smart_health_app/features/blood_donation/presentation/models/blo
 const Color kAmber = Color(0xFFE08A00);
 
 Color urgencyColorOf(UrgencyLevel level) => switch (level) {
-      UrgencyLevel.critical => AppColors.secondary,
-      UrgencyLevel.urgent => kAmber,
-      UrgencyLevel.scheduled => AppColors.tertiary,
-    };
+  UrgencyLevel.critical => AppColors.secondary,
+  UrgencyLevel.urgent => kAmber,
+  UrgencyLevel.scheduled => AppColors.tertiary,
+};
 
 /// Small rounded label used for statuses, badges and tags.
 class StatusPill extends StatelessWidget {
@@ -42,9 +42,14 @@ class StatusPill extends StatelessWidget {
             Icon(icon, size: 12, color: fg),
             const SizedBox(width: 4),
           ],
-          Text(text,
-              style: AppTextStyles.bodyMedium.copyWith(
-                  fontSize: 11, fontWeight: FontWeight.w700, color: fg)),
+          Text(
+            text,
+            style: AppTextStyles.bodyMedium.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
+          ),
         ],
       ),
     );

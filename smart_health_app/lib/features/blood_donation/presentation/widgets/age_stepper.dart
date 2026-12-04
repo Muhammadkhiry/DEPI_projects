@@ -31,11 +31,14 @@ class AgeStepper extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text('$age',
-                  style: AppTextStyles.headlineLarge
-                      .copyWith(color: AppColors.primary)),
+              Text(
+                '$age',
+                style: AppTextStyles.headlineLarge.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
               const SizedBox(width: 6),
-             const Text('years', style: AppTextStyles.bodyMedium),
+              const Text('years', style: AppTextStyles.bodyMedium),
             ],
           ),
           _btn(Icons.add, true, onIncrement),
@@ -45,16 +48,16 @@ class AgeStepper extends StatelessWidget {
   }
 
   Widget _btn(IconData icon, bool filled, VoidCallback onTap) => InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: filled ? AppColors.primary : AppColors.neutralBg,
-          ),
-          child: Icon(icon, color: filled ? AppColors.white : AppColors.primary),
-        ),
-      );
+    customBorder: const CircleBorder(),
+    onTap: onTap,
+    child: Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: filled ? AppColors.primary : AppColors.neutralBg,
+      ),
+      child: Icon(icon, color: filled ? AppColors.white : AppColors.primary),
+    ),
+  );
 }
