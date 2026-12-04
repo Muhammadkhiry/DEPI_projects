@@ -1,11 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:smart_health_app/core/services/auth_session.dart';
+import 'package:smart_health_app/core/services/service_locator.dart';
 
 import '../models/medical_record_model.dart';
 import '../services/cloudinary_upload_service.dart';
 
 class RecordsRepository {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final CloudinaryUploadService _cloudinaryUploadService =
       CloudinaryUploadService();
@@ -19,16 +19,13 @@ class RecordsRepository {
     double? amount,
     String? notes,
   }) async {
-    final user = _auth.currentUser;
+    final uid = getIt<AuthSession>().uid;
 
-    if (user == null) {
+    if (uid == null) {
       throw Exception('User is not logged in');
     }
 
-    final recordId = _firestore
-        .collection('users/${user.uid}/records')
-        .doc()
-        .id;
+    final recordId = _firestore.collection('users/$uid/records').doc().id;
 
     // Upload the image to Cloudinary.
     final fileUrl = await _cloudinaryUploadService.uploadImage(filePath);
@@ -48,7 +45,7 @@ class RecordsRepository {
 
     // Save the medical record information to Firestore.
     await _firestore
-        .collection('users/${user.uid}/records')
+        .collection('users/$uid/records')
         .doc(recordId)
         .set(record.toMap());
 
@@ -56,14 +53,14 @@ class RecordsRepository {
   }
 
   Future<List<MedicalRecordModel>> getRecords() async {
-    final user = _auth.currentUser;
+    final uid = getIt<AuthSession>().uid;
 
-    if (user == null) {
+    if (uid == null) {
       throw Exception('User is not logged in');
     }
 
     final snapshot = await _firestore
-        .collection('users/${user.uid}/records')
+        .collection('users/$uid/records')
         .orderBy('createdAt', descending: true)
         .get();
 
@@ -73,16 +70,13 @@ class RecordsRepository {
   }
 
   Future<void> deleteRecord(String recordId) async {
-    final user = _auth.currentUser;
+    final uid = getIt<AuthSession>().uid;
 
-    if (user == null) {
+    if (uid == null) {
       throw Exception('User is not logged in');
     }
 
     // Delete the record information from Firestore.
-    await _firestore
-        .collection('users/${user.uid}/records')
-        .doc(recordId)
-        .delete();
+    await _firestore.collection('users/$uid/records').doc(recordId).delete();
   }
 }
