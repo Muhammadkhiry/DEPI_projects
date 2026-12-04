@@ -28,6 +28,7 @@ import 'package:smart_health_app/features/blood_donation/presentation/views/dono
 import 'package:smart_health_app/features/blood_donation/presentation/views/request_blood_view.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/request_details_page.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/request_success_view.dart';
+import 'package:smart_health_app/features/doctors/presentation/views/find_doctors_view.dart';
 import 'package:smart_health_app/features/home/presentation/views/emergency_view.dart';
 import 'package:smart_health_app/features/home/presentation/views/home_view.dart';
 import 'package:smart_health_app/features/home/presentation/views/notifications_view.dart';
@@ -219,7 +220,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: Routes.doctors,
-              builder: (context, state) => _placeholder('Doctors Search'),
+              builder: (context, state) => const FindDoctorsScreen(),
               routes: [
                 GoRoute(
                   path: 'specialties',
