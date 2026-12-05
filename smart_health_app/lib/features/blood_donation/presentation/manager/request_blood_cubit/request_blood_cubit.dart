@@ -1,17 +1,22 @@
-import 'dart:math';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:smart_health_app/core/network/api_exception.dart';
+import 'package:smart_health_app/features/blood_donation/data/blood_requests_repository.dart';
 import '../models/blood_request_model.dart';
 import 'request_blood_state.dart';
 
 class RequestBloodCubit extends Cubit<RequestBloodState> {
-  RequestBloodCubit() : super(const RequestBloodState());
+  final BloodRequestsRepository _repo;
+
+  RequestBloodCubit(this._repo) : super(const RequestBloodState());
 
   static const int minUnits = 1;
   static const int maxUnits = 10;
 
-  // Step 1
+
+  static const double _defaultLat = 30.0444;
+  static const double _defaultLng = 31.2357;
+
+
   void selectBloodType(String type) =>
       emit(state.copyWith(bloodType: type, showStep1Errors: false));
 
@@ -23,6 +28,7 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
 
   void selectUrgency(UrgencyLevel level) =>
       emit(state.copyWith(urgency: level));
+
 
   bool goToStep2() {
     if (!state.isStep1Valid) {
@@ -37,7 +43,6 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
     if (state.step > 1) emit(state.copyWith(step: state.step - 1));
   }
 
-  //Step 2
   void patientInitialsChanged(String v) =>
       emit(state.copyWith(patientInitials: v));
   void hospitalChanged(String v) => emit(state.copyWith(hospitalName: v));
@@ -48,29 +53,27 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
   Future<void> submit() async {
     emit(state.copyWith(status: RequestBloodStatus.submitting));
     try {
-      await Future.delayed(const Duration(milliseconds: 900));
-
-      final request = BloodRequestModel(
-        requestId: '#REQ-${90000 + Random().nextInt(9999)}',
+      final request = await _repo.createRequest(
         bloodType: state.bloodType!,
         units: state.units,
         urgency: state.urgency,
-        patientInitials: state.patientInitials.trim().toUpperCase(),
         hospitalName: state.hospitalName.trim(),
         ward: state.ward.trim(),
         phone: state.phone.trim(),
+        patientInitials: state.patientInitials.trim().toUpperCase(),
         notes: state.notes.trim(),
+        latitude: _defaultLat,
+        longitude: _defaultLng,
       );
-      emit(
-        state.copyWith(status: RequestBloodStatus.success, request: request),
-      );
-    } catch (e) {
-      emit(
-        state.copyWith(
+      emit(state.copyWith(
+          status: RequestBloodStatus.success, request: request));
+    } on ApiException catch (e) {
+      emit(state.copyWith(
+          status: RequestBloodStatus.failure, errorMessage: e.message));
+    } catch (_) {
+      emit(state.copyWith(
           status: RequestBloodStatus.failure,
-          errorMessage: 'Something went wrong. Please try again.',
-        ),
-      );
+          errorMessage: 'Something went wrong. Please try again.'));
     }
   }
 }

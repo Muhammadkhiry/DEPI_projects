@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/donor_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/donor_models.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/utils/date_formatter.dart';
 
 class EligibilityResultCard extends StatelessWidget {

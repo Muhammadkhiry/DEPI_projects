@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/blood_request_model.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/blood_request_model.dart';
+
 
 class UrgencyOptionCard extends StatelessWidget {
   final UrgencyLevel level;

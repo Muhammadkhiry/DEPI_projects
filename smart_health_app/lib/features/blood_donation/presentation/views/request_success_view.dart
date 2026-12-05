@@ -4,7 +4,7 @@ import 'package:smart_health_app/core/routing/routes.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
 import 'package:smart_health_app/core/widgets/custom_button.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/blood_request_model.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/blood_request_model.dart';
 
 class RequestSuccessView extends StatelessWidget {
   final BloodRequestModel request;
