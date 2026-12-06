@@ -80,16 +80,13 @@ class DonationRecordCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-<<<<<<< HEAD
                 Text('Donation Type',
                     style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
                 Text('${record.type} · ${(record.volumeMl / 450).round()} ${(record.volumeMl / 450).round() == 1 ? 'Unit' : 'Units'} (${record.volumeMl} ml)',
                     style: AppTextStyles.bodyMedium.copyWith(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textDark)),
-=======
-                Text(
+                        color: AppColors.textDark)),                Text(
                   'Donation Type',
                   style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
                 ),
@@ -101,7 +98,6 @@ class DonationRecordCard extends StatelessWidget {
                     color: AppColors.textDark,
                   ),
                 ),
->>>>>>> origin/main
               ],
             ),
           ),
