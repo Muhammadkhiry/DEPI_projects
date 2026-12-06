@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_health_app/core/config/app_config.dart';
+import 'package:smart_health_app/core/network/api_client.dart';
 import 'package:smart_health_app/core/routing/auth_redirect.dart';
 import 'package:smart_health_app/core/services/auth_session.dart';
 import 'package:smart_health_app/core/services/service_locator.dart';
@@ -16,12 +17,14 @@ import 'package:smart_health_app/features/auth/presentation/views/reset_sent_vie
 import 'package:smart_health_app/features/auth/presentation/views/signup_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/splash_view.dart';
 import 'package:smart_health_app/features/auth/presentation/views/verify_email_view.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donation_history_cubit/donation_history_cubit.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donor_registration_cubit/donor_registration_cubit.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/blood_request_model.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/donor_models.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/request_details_models.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/request_blood_cubit/request_blood_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/data/blood_requests_repository.dart';
+import 'package:smart_health_app/features/blood_donation/data/donations_repository.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donation_history_cubit/donation_history_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donor_registration_cubit/donor_registration_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/blood_request_model.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/donor_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/request_details_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/request_blood_cubit/request_blood_cubit.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/donation_history_view.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/donor_registered_view.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/donor_registration_view.dart';
@@ -281,7 +284,7 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: Routes.requestBlood,
                   builder: (context, state) => BlocProvider(
-                    create: (_) => RequestBloodCubit(),
+                    create: (_) => RequestBloodCubit( BloodRequestsRepository(getIt<ApiClient>()),),
                     child: const RequestBloodView(),
                   ),
                   routes: [
@@ -329,7 +332,7 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: Routes.donationHistory,
                   builder: (context, state) => BlocProvider(
-                    create: (_) => DonationHistoryCubit()..load(),
+                    create: (_) => DonationHistoryCubit(DonationsRepository(getIt<ApiClient>()))..load(),
                     child: const DonationHistoryView(),
                   ),
                 ),

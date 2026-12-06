@@ -8,7 +8,7 @@ class DonationHistoryState {
   final DonationHistoryStatus status;
   final String donorName;
   final String bloodType;
-  final List<DonationRecordModel> records; // newest first
+  final List<DonationRecordModel> records; 
 
   const DonationHistoryState({
     this.status = DonationHistoryStatus.loading,

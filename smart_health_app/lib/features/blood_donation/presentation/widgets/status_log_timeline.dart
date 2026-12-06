@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/request_details_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/request_details_models.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/utils/time_helpers.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/status_pill.dart';
 

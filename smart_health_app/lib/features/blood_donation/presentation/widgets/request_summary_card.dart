@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/blood_request_model.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/request_details_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/blood_request_model.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/request_details_models.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/utils/time_helpers.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/expiry_chip.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/status_pill.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/units_progress.dart';
 
-/// Header card shared by the requester and donor views.
+
 class RequestSummaryCard extends StatelessWidget {
   final BloodRequestDetails request;
   final VoidCallback onDirections;
   final VoidCallback onCall;
 
-  /// Donor view: red accent bar + "Matches your profile" tag + extra subtitle.
+
   final bool donorMode;
   final bool matchesProfile;
   final String donorBloodType;

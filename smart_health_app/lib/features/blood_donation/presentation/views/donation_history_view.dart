@@ -6,15 +6,14 @@ import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
 import 'package:smart_health_app/core/widgets/custom_button.dart';
 import 'package:smart_health_app/core/widgets/custom_text_field.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donation_history_cubit/donation_history_cubit.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donation_history_cubit/donation_history_state.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/models/donor_models.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donation_history_cubit/donation_history_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donation_history_cubit/donation_history_state.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/models/donor_models.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/utils/date_formatter.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/donation_record_card.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/info_banner.dart';
 
-/// Donation History. Needs a DonationHistoryCubit above it (call load()
-/// when creating it in the router).
+
 class DonationHistoryView extends StatelessWidget {
   const DonationHistoryView({super.key});
 

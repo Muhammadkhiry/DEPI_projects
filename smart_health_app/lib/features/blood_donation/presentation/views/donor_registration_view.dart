@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:smart_health_app/core/routing/routes.dart';
 import 'package:smart_health_app/core/theme/app_colors.dart';
 import 'package:smart_health_app/core/theme/app_text_styles.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donor_registration_cubit/donor_registration_cubit.dart';
-import 'package:smart_health_app/features/blood_donation/presentation/donor_registration_cubit/donor_registration_state.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donor_registration_cubit/donor_registration_cubit.dart';
+import 'package:smart_health_app/features/blood_donation/presentation/manager/donor_registration_cubit/donor_registration_state.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/donation_preferences_step.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/donor_eligibility_step.dart';
 
