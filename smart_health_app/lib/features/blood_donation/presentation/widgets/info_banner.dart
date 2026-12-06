@@ -45,8 +45,10 @@ class InfoBanner extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                 ],
-                Text(message,
-                    style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
+                Text(
+                  message,
+                  style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+                ),
               ],
             ),
           ),

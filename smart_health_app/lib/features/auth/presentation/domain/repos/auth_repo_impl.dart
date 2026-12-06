@@ -2,24 +2,31 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:smart_health_app/core/constants/firestore_paths.dart';
 import 'package:smart_health_app/core/errors/failures.dart';
 import 'package:smart_health_app/features/auth/presentation/data/models/user_model.dart';
+import 'package:smart_health_app/features/medical_records/data/services/cloudinary_upload_service.dart';
 
 import '../../domain/repos/auth_repo.dart';
 
 class AuthRepoImpl implements AuthRepo {
   final FirebaseAuth firebaseAuth;
   final FirebaseFirestore firestore;
-  final FirebaseStorage firebaseStorage;
+
+  /// Profile photos are uploaded to Cloudinary (the same service the medical
+  /// records use). Firebase Storage is not enabled on the project because it
+  /// needs the paid Blaze plan.
+  /// TODO: move this service to `core/` so Auth does not depend on a feature.
+  final CloudinaryUploadService imageUploader;
 
   AuthRepoImpl({
     required this.firebaseAuth,
-    required this.firebaseStorage,
     FirebaseFirestore? firestore,
-  }) : firestore = firestore ?? FirebaseFirestore.instance;
+    CloudinaryUploadService? imageUploader,
+  }) : firestore = firestore ?? FirebaseFirestore.instance,
+       imageUploader = imageUploader ?? CloudinaryUploadService();
 
   @override
   Future<Either<Failure, void>> loginWithEmailAndPassword({
@@ -103,7 +110,9 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, void>> deleteAccount({required String password}) async {
+  Future<Either<Failure, void>> deleteAccount({
+    required String password,
+  }) async {
     try {
       final user = firebaseAuth.currentUser;
       final email = user?.email;
@@ -121,11 +130,11 @@ class AuthRepoImpl implements AuthRepo {
 
       // 2. Delete the user's data while still signed in: the security rules
       //    only allow the owner to delete it.
+      //    Note: images uploaded to Cloudinary (profile photo, record scans)
+      //    cannot be deleted from the app (it needs a secret key), only their
+      //    links disappear with the Firestore data.
       //    TODO(Dev3/Dev4/Dev5): add any new collection that stores the user's
       //    data here (e.g. blood requests).
-      await _deleteStorageFolder(
-        firebaseStorage.ref(StoragePaths.userFolder(uid)),
-      );
       final userDoc = firestore.collection(FirestorePaths.users).doc(uid);
       await _deleteQuery(userDoc.collection(FirestorePaths.records));
       await _deleteQuery(userDoc.collection(FirestorePaths.donations));
@@ -151,17 +160,6 @@ class AuthRepoImpl implements AuthRepo {
       return Left(ServerFailure('Could not delete your data (${e.code}).'));
     } catch (e) {
       return Left(ServerFailure('Failed to delete the account.'));
-    }
-  }
-
-  /// Deletes every file under [folder] (including sub-folders).
-  Future<void> _deleteStorageFolder(Reference folder) async {
-    final result = await folder.listAll();
-    for (final file in result.items) {
-      await file.delete();
-    }
-    for (final subFolder in result.prefixes) {
-      await _deleteStorageFolder(subFolder);
     }
   }
 
@@ -195,11 +193,7 @@ class AuthRepoImpl implements AuthRepo {
       String? imageUrl;
 
       if (imageFile != null) {
-        final storageRef = firebaseStorage.ref().child(
-          StoragePaths.profilePhoto(user.uid),
-        );
-        await storageRef.putFile(imageFile);
-        imageUrl = await storageRef.getDownloadURL();
+        imageUrl = await imageUploader.uploadImage(imageFile.path);
       }
 
       final updateData = {
@@ -217,6 +211,12 @@ class AuthRepoImpl implements AuthRepo {
       await user.updateDisplayName(name);
 
       return const Right(null);
+    } on DioException {
+      return Left(
+        ServerFailure(
+          'Could not upload the photo. Check your internet connection and try again.',
+        ),
+      );
     } catch (e) {
       return Left(ServerFailure('Failed to complete profile: ${e.toString()}'));
     }
@@ -268,10 +268,9 @@ class AuthRepoImpl implements AuthRepo {
 
       // رفع الصورة الجديدة لو تم اختيارها
       if (imageFile != null) {
-        final ref = firebaseStorage.ref().child(StoragePaths.profilePhoto(uid));
-        await ref.putFile(imageFile);
-        final imageUrl = await ref.getDownloadURL();
-        updatedData['profilePicUrl'] = imageUrl;
+        updatedData['profilePicUrl'] = await imageUploader.uploadImage(
+          imageFile.path,
+        );
       }
 
       await firestore
@@ -279,6 +278,12 @@ class AuthRepoImpl implements AuthRepo {
           .doc(uid)
           .update(updatedData);
       return const Right(null);
+    } on DioException {
+      return Left(
+        ServerFailure(
+          'Could not upload the photo. Check your internet connection and try again.',
+        ),
+      );
     } catch (e) {
       return Left(ServerFailure('Failed to update profile: ${e.toString()}'));
     }

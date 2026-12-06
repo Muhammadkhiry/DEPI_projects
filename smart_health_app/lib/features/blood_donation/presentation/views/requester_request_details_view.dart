@@ -107,7 +107,7 @@ class RequesterRequestDetailsView extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                 const Text(
+                  const Text(
                     "Couldn't load this request.",
                     style: AppTextStyles.bodyLarge,
                   ),

@@ -59,7 +59,7 @@ class RequestSuccessView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-             const Text('Request posted', style: AppTextStyles.headlineLarge),
+              const Text('Request posted', style: AppTextStyles.headlineLarge),
               const SizedBox(height: 6),
               const Text(
                 'Your blood request is now live on the Smart Health public board.',

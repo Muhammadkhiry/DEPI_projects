@@ -59,7 +59,10 @@ class DonorRegisteredView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-             const Text("You're registered!", style: AppTextStyles.headlineLarge),
+              const Text(
+                "You're registered!",
+                style: AppTextStyles.headlineLarge,
+              ),
               const SizedBox(height: 6),
               Text(
                 'Welcome to the Smart Health voluntary donor network, ${profile.firstName}. Your commitment helps save lives.',

@@ -32,7 +32,7 @@ abstract class AuthRepo {
   });
 
   Future<Either<Failure, UserModel>> getUserData();
-  
+
   Future<Either<Failure, void>> updateUserProfile({
     String? name,
     String? phone,

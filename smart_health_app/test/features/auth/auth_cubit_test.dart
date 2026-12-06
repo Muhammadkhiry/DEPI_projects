@@ -71,19 +71,22 @@ void main() {
       ],
     );
 
-    test('ignores the result if the screen closed the cubit meanwhile', () async {
-      // The router redirects right after sign-in, which disposes the login
-      // screen (and closes its cubit) before the request finishes.
-      final completer = Completer<Either<Failure, void>>();
-      stubLogin(() => completer.future);
+    test(
+      'ignores the result if the screen closed the cubit meanwhile',
+      () async {
+        // The router redirects right after sign-in, which disposes the login
+        // screen (and closes its cubit) before the request finishes.
+        final completer = Completer<Either<Failure, void>>();
+        stubLogin(() => completer.future);
 
-      final cubit = AuthCubit(repo);
-      final request = cubit.login(email: 'a@b.com', password: '123456');
-      await cubit.close();
-      completer.complete(_ok);
+        final cubit = AuthCubit(repo);
+        final request = cubit.login(email: 'a@b.com', password: '123456');
+        await cubit.close();
+        completer.complete(_ok);
 
-      await expectLater(request, completes);
-    });
+        await expectLater(request, completes);
+      },
+    );
   });
 
   group('signUp', () {
@@ -138,9 +141,8 @@ void main() {
     blocTest<AuthCubit, AuthState>(
       'emits loading then success',
       build: () {
-        when(
-          () => repo.sendPasswordResetEmail(email: any(named: 'email')),
-        ).thenAnswer((_) async => _ok);
+        when(() => repo.sendPasswordResetEmail(email: any(named: 'email')))
+            .thenAnswer((_) async => _ok);
         return AuthCubit(repo);
       },
       act: (cubit) => cubit.sendPasswordReset(email: 'a@b.com'),
@@ -150,9 +152,8 @@ void main() {
     blocTest<AuthCubit, AuthState>(
       'emits the failure when the repo fails',
       build: () {
-        when(
-          () => repo.sendPasswordResetEmail(email: any(named: 'email')),
-        ).thenAnswer((_) async => _fail('No user found with this email.'));
+        when(() => repo.sendPasswordResetEmail(email: any(named: 'email')))
+            .thenAnswer((_) async => _fail('No user found with this email.'));
         return AuthCubit(repo);
       },
       act: (cubit) => cubit.sendPasswordReset(email: 'nobody@b.com'),

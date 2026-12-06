@@ -47,12 +47,18 @@ class UnitsStepper extends StatelessWidget {
               ),
               Column(
                 children: [
-                  Text('$units units',
-                      style: AppTextStyles.headlineMedium
-                          .copyWith(color: AppColors.secondary, fontSize: 24)),
+                  Text(
+                    '$units units',
+                    style: AppTextStyles.headlineMedium.copyWith(
+                      color: AppColors.secondary,
+                      fontSize: 24,
+                    ),
+                  ),
                   const SizedBox(height: 2),
-                  Text('Approx. ${units * 450} ml packed red cells',
-                      style: AppTextStyles.bodyMedium.copyWith(fontSize: 11)),
+                  Text(
+                    'Approx. ${units * 450} ml packed red cells',
+                    style: AppTextStyles.bodyMedium.copyWith(fontSize: 11),
+                  ),
                 ],
               ),
               _RoundButton(
@@ -65,8 +71,10 @@ class UnitsStepper extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              Text('Standard protocols:',
-                  style: AppTextStyles.bodyMedium.copyWith(fontSize: 11)),
+              Text(
+                'Standard protocols:',
+                style: AppTextStyles.bodyMedium.copyWith(fontSize: 11),
+              ),
               const SizedBox(width: 8),
               ..._presets.map((p) {
                 final selected = p.$1 == units;
@@ -77,7 +85,9 @@ class UnitsStepper extends StatelessWidget {
                     onTap: () => onPreset(p.$1),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 6),
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: selected
                             ? AppColors.primary
@@ -86,19 +96,25 @@ class UnitsStepper extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          Text(p.$2,
-                              style: AppTextStyles.bodyMedium.copyWith(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: selected
-                                      ? AppColors.white
-                                      : AppColors.textDark)),
-                          Text(p.$3,
-                              style: AppTextStyles.bodyMedium.copyWith(
-                                  fontSize: 9,
-                                  color: selected
-                                      ? AppColors.white
-                                      : AppColors.textMuted)),
+                          Text(
+                            p.$2,
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: selected
+                                  ? AppColors.white
+                                  : AppColors.textDark,
+                            ),
+                          ),
+                          Text(
+                            p.$3,
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              fontSize: 9,
+                              color: selected
+                                  ? AppColors.white
+                                  : AppColors.textMuted,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -135,8 +151,10 @@ class _RoundButton extends StatelessWidget {
             shape: BoxShape.circle,
             color: filled ? AppColors.primary : AppColors.neutralBg,
           ),
-          child: Icon(icon,
-              color: filled ? AppColors.white : AppColors.primary),
+          child: Icon(
+            icon,
+            color: filled ? AppColors.white : AppColors.primary,
+          ),
         ),
       ),
     );

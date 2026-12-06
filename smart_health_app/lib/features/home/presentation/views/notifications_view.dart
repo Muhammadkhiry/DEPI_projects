@@ -100,7 +100,6 @@ class _NotificationItem {
     required this.time,
     required this.icon,
     required this.color,
-    this.isRead = false,
   });
 
   final String title;
@@ -108,7 +107,7 @@ class _NotificationItem {
   final String time;
   final IconData icon;
   final Color color;
-  bool isRead;
+  bool isRead = false;
 }
 
 class _NotificationCard extends StatelessWidget {

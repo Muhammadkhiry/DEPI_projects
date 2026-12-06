@@ -72,7 +72,7 @@ class HomeView extends StatelessWidget {
               style: AppTextStyles.headlineMedium.copyWith(fontSize: 21),
             ),
             const SizedBox(height: 5),
-            Text(
+            const Text(
               'Your health journey starts with one small step.',
               style: AppTextStyles.bodyMedium,
             ),
@@ -81,15 +81,16 @@ class HomeView extends StatelessWidget {
               hintText: 'Search doctors, clinics, tests...',
               onSubmitted: (value) {
                 if (value.trim().isNotEmpty) {
-                  context.push('/home/search-global?q=${Uri.encodeComponent(value.trim())}');
+                  context.push(
+                    '/home/search-global?q=${Uri.encodeComponent(value.trim())}',
+                  );
                 }
               },
-              onFilterTap: () => AppToast.show(context, 'Search filters are coming soon.'),
+              onFilterTap: () =>
+                  AppToast.show(context, 'Search filters are coming soon.'),
             ),
             const SizedBox(height: 18),
-            _EmergencyBanner(
-              onTap: () => EmergencyNumbersSheet.show(context),
-            ),
+            _EmergencyBanner(onTap: () => EmergencyNumbersSheet.show(context)),
             const SizedBox(height: 23),
             AppSectionHeader(
               title: 'Quick Services',
@@ -144,10 +145,11 @@ class HomeView extends StatelessWidget {
             const SizedBox(height: 11),
             const _HealthTipCard(),
             const SizedBox(height: 23),
-            AppSectionHeader(title: 'Blood Donation'),
+            const AppSectionHeader(title: 'Blood Donation'),
             const SizedBox(height: 11),
             _BloodDonationCard(
-              onTap: () => context.push('/bloodDonation/request-details?role=donor'),
+              onTap: () =>
+                  context.push('/bloodDonation/request-details?role=donor'),
             ),
           ],
         ),
@@ -207,7 +209,11 @@ class _EmergencyBanner extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 17),
+              const Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.white,
+                size: 17,
+              ),
             ],
           ),
         ),
@@ -281,15 +287,15 @@ class _UpcomingAppointmentCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
+          const Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 25,
                 backgroundColor: Color(0xFFE5F4F2),
                 child: Icon(Icons.person, color: AppColors.primary, size: 27),
               ),
-              const SizedBox(width: 11),
-              const Expanded(
+              SizedBox(width: 11),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -304,12 +310,15 @@ class _UpcomingAppointmentCard extends StatelessWidget {
                     SizedBox(height: 3),
                     Text(
                       'Cardiology Consultation',
-                      style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const AppStatusChip(label: 'Upcoming', color: AppColors.primary),
+              AppStatusChip(label: 'Upcoming', color: AppColors.primary),
             ],
           ),
           const SizedBox(height: 14),

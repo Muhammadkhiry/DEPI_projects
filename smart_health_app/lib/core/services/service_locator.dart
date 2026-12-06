@@ -40,7 +40,6 @@ void setupServiceLocator() {
       () => AuthRepoImpl(
         firebaseAuth: getIt<FirebaseAuth>(),
         firestore: getIt<FirebaseFirestore>(),
-        firebaseStorage: getIt<FirebaseStorage>(),
       ),
     );
   }
@@ -48,6 +47,7 @@ void setupServiceLocator() {
   if (!getIt.isRegistered<AuthCubit>()) {
     getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepo>()));
   }
+<<<<<<< HEAD
 
   if (!getIt.isRegistered<ApiClient>()) {
     getIt.registerLazySingleton<ApiClient>(() => ApiClient());
@@ -65,3 +65,6 @@ void setupServiceLocator() {
     );
   }
 }
+=======
+}
+>>>>>>> origin/main

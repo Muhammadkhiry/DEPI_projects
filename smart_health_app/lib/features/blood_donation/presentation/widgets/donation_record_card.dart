@@ -28,34 +28,47 @@ class DonationRecordCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.water_drop_outlined,
-                      size: 18, color: AppColors.secondary),
+                  const Icon(
+                    Icons.water_drop_outlined,
+                    size: 18,
+                    color: AppColors.secondary,
+                  ),
                   const SizedBox(width: 6),
-                  Text(DateFormatter.short(record.date),
-                      style: AppTextStyles.bodyLarge
-                          .copyWith(fontWeight: FontWeight.w700)),
+                  Text(
+                    DateFormatter.short(record.date),
+                    style: AppTextStyles.bodyLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ],
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 3,
+                ),
                 decoration: BoxDecoration(
                   color: statusColor.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(confirmed ? 'Confirmed' : 'Self-reported',
-                    style: AppTextStyles.bodyMedium.copyWith(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: statusColor)),
+                child: Text(
+                  confirmed ? 'Confirmed' : 'Self-reported',
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: statusColor,
+                  ),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.only(left: 24),
-            child: Text(record.location,
-                style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
+            child: Text(
+              record.location,
+              style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+            ),
           ),
           const SizedBox(height: 10),
           Container(
@@ -67,6 +80,7 @@ class DonationRecordCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+<<<<<<< HEAD
                 Text('Donation Type',
                     style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
                 Text('${record.type} · ${(record.volumeMl / 450).round()} ${(record.volumeMl / 450).round() == 1 ? 'Unit' : 'Units'} (${record.volumeMl} ml)',
@@ -74,6 +88,20 @@ class DonationRecordCard extends StatelessWidget {
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textDark)),
+=======
+                Text(
+                  'Donation Type',
+                  style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+                ),
+                Text(
+                  '${record.type} · 1 Unit (${record.volumeMl} ml)',
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
+                  ),
+                ),
+>>>>>>> origin/main
               ],
             ),
           ),
@@ -81,12 +109,17 @@ class DonationRecordCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(confirmed ? Icons.verified_outlined : Icons.edit_note,
-                  size: 15, color: AppColors.textMuted),
+              Icon(
+                confirmed ? Icons.verified_outlined : Icons.edit_note,
+                size: 15,
+                color: AppColors.textMuted,
+              ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(record.note,
-                    style: AppTextStyles.bodyMedium.copyWith(fontSize: 11)),
+                child: Text(
+                  record.note,
+                  style: AppTextStyles.bodyMedium.copyWith(fontSize: 11),
+                ),
               ),
             ],
           ),

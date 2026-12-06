@@ -101,7 +101,10 @@ class _LoginViewState extends State<LoginView> {
                       ),
                       const SizedBox(height: 24),
 
-                      const Text('Welcome back', style: AppTextStyles.headlineLarge),
+                      const Text(
+                        'Welcome back',
+                        style: AppTextStyles.headlineLarge,
+                      ),
                       const SizedBox(height: 6),
                       const Text(
                         'Log in to manage your appointments and records.',

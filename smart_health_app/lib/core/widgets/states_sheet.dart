@@ -35,9 +35,9 @@ class _SharedWidgetsStatesSheetState extends State<SharedWidgetsStatesSheet> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
         children: [
-          _SheetSection(
+          const _SheetSection(
             title: '01. SEARCH COMPONENT',
-            child: const AppSearchInput(),
+            child: AppSearchInput(),
           ),
           _SheetSection(
             title: '02. FILTER CHIPS',
@@ -93,10 +93,7 @@ class _SharedWidgetsStatesSheetState extends State<SharedWidgetsStatesSheet> {
             title: '05. BUTTON STATES',
             child: Column(
               children: [
-                CustomButton(
-                  text: 'Primary Filled',
-                  onPressed: () {},
-                ),
+                CustomButton(text: 'Primary Filled', onPressed: () {}),
                 const SizedBox(height: 10),
                 CustomButton(
                   text: 'Outlined',

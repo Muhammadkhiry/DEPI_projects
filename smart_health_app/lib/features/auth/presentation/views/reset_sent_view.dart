@@ -123,7 +123,7 @@ class ResetSentView extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               const Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 16.0),
+                padding: EdgeInsets.symmetric(horizontal: 16.0),
                 child: Text(
                   "We've sent a password reset link to your email. Click the link to choose a new password.",
                   style: AppTextStyles.bodyMedium,

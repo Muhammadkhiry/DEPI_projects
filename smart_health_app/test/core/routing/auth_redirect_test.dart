@@ -89,8 +89,14 @@ void main() {
 
   group('verified, profile still loading', () {
     test('waits on the splash screen', () {
-      expect(redirect(Routes.home, loggedIn: true, verified: true), Routes.splash);
-      expect(redirect(Routes.login, loggedIn: true, verified: true), Routes.splash);
+      expect(
+        redirect(Routes.home, loggedIn: true, verified: true),
+        Routes.splash,
+      );
+      expect(
+        redirect(Routes.login, loggedIn: true, verified: true),
+        Routes.splash,
+      );
       expect(redirect(Routes.splash, loggedIn: true, verified: true), isNull);
     });
   });
