@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_state_widgets.dart';
+
 class NotificationsView extends StatefulWidget {
   const NotificationsView({super.key});
 

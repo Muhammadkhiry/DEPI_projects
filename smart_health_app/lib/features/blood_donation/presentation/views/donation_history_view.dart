@@ -13,7 +13,6 @@ import 'package:smart_health_app/features/blood_donation/presentation/utils/date
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/donation_record_card.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/info_banner.dart';
 
-
 class DonationHistoryView extends StatelessWidget {
   const DonationHistoryView({super.key});
 

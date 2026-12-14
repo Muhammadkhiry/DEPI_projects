@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smart_health_app/core/network/api_exception.dart';
 import 'package:smart_health_app/features/blood_donation/data/blood_requests_repository.dart';
+
 import '../models/blood_request_model.dart';
 import 'request_blood_state.dart';
 
@@ -12,10 +13,8 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
   static const int minUnits = 1;
   static const int maxUnits = 10;
 
-
   static const double _defaultLat = 30.0444;
   static const double _defaultLng = 31.2357;
-
 
   void selectBloodType(String type) =>
       emit(state.copyWith(bloodType: type, showStep1Errors: false));
@@ -28,7 +27,6 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
 
   void selectUrgency(UrgencyLevel level) =>
       emit(state.copyWith(urgency: level));
-
 
   bool goToStep2() {
     if (!state.isStep1Valid) {
@@ -65,15 +63,23 @@ class RequestBloodCubit extends Cubit<RequestBloodState> {
         latitude: _defaultLat,
         longitude: _defaultLng,
       );
-      emit(state.copyWith(
-          status: RequestBloodStatus.success, request: request));
+      emit(
+        state.copyWith(status: RequestBloodStatus.success, request: request),
+      );
     } on ApiException catch (e) {
-      emit(state.copyWith(
-          status: RequestBloodStatus.failure, errorMessage: e.message));
-    } catch (_) {
-      emit(state.copyWith(
+      emit(
+        state.copyWith(
           status: RequestBloodStatus.failure,
-          errorMessage: 'Something went wrong. Please try again.'));
+          errorMessage: e.message,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: RequestBloodStatus.failure,
+          errorMessage: 'Something went wrong. Please try again.',
+        ),
+      );
     }
   }
 }
