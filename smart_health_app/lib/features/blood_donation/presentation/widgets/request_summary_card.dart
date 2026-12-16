@@ -8,12 +8,10 @@ import 'package:smart_health_app/features/blood_donation/presentation/widgets/ex
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/status_pill.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/widgets/units_progress.dart';
 
-
 class RequestSummaryCard extends StatelessWidget {
   final BloodRequestDetails request;
   final VoidCallback onDirections;
   final VoidCallback onCall;
-
 
   final bool donorMode;
   final bool matchesProfile;

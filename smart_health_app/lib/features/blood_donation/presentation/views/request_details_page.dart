@@ -4,10 +4,11 @@ import 'package:smart_health_app/core/services/service_locator.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/manager/donor_request_details_cubit/donor_request_details_cubit.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/manager/models/request_details_models.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/manager/request_details_cubit/request_details_cubit.dart';
+
 import '../../data/blood_requests_repository.dart';
+
 import 'package:smart_health_app/features/blood_donation/presentation/views/donor_request_details_view.dart';
 import 'package:smart_health_app/features/blood_donation/presentation/views/requester_request_details_view.dart';
-
 
 class RequestDetailsPage extends StatelessWidget {
   final RequestDetailsArgs args;
@@ -24,8 +25,9 @@ class RequestDetailsPage extends StatelessWidget {
     }
     return BlocProvider(
       // later: getIt<DonorRequestDetailsCubit>()
-      create: (_) => DonorRequestDetailsCubit(getIt<BloodRequestsRepository>())
-        ..load(args.requestId),
+      create: (_) =>
+          DonorRequestDetailsCubit(getIt<BloodRequestsRepository>())
+            ..load(args.requestId),
       child: DonorRequestDetailsView(requestId: args.requestId),
     );
   }

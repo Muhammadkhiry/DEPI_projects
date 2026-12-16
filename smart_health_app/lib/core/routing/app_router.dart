@@ -284,7 +284,9 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: Routes.requestBlood,
                   builder: (context, state) => BlocProvider(
-                    create: (_) => RequestBloodCubit( BloodRequestsRepository(getIt<ApiClient>()),),
+                    create: (_) => RequestBloodCubit(
+                      BloodRequestsRepository(getIt<ApiClient>()),
+                    ),
                     child: const RequestBloodView(),
                   ),
                   routes: [
@@ -332,7 +334,9 @@ final GoRouter appRouter = GoRouter(
                 GoRoute(
                   path: Routes.donationHistory,
                   builder: (context, state) => BlocProvider(
-                    create: (_) => DonationHistoryCubit(DonationsRepository(getIt<ApiClient>()))..load(),
+                    create: (_) => DonationHistoryCubit(
+                      DonationsRepository(getIt<ApiClient>()),
+                    )..load(),
                     child: const DonationHistoryView(),
                   ),
                 ),

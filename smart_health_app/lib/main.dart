@@ -6,7 +6,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_health_app/core/config/app_config.dart';
 import 'package:smart_health_app/core/routing/app_router.dart';
-import 'package:smart_health_app/core/theme/app_colors.dart';
+import 'package:smart_health_app/core/theme/app_theme.dart';
 import 'package:smart_health_app/core/utils/cache_helper.dart';
 
 import 'core/services/monitoring_service.dart';
@@ -53,12 +53,7 @@ class SmartHealthApp extends StatelessWidget {
       title: 'Smart Health',
       debugShowCheckedModeBanner: false,
       routerConfig: appRouter,
-      theme: ThemeData(
-        scaffoldBackgroundColor: AppColors.neutralBg,
-        primaryColor: AppColors.primary,
-        fontFamily: 'Plus Jakarta Sans',
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
     );
   }
 }
