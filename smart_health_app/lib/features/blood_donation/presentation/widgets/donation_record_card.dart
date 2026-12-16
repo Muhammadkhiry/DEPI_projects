@@ -12,6 +12,8 @@ class DonationRecordCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final confirmed = record.status == DonationStatus.confirmed;
     final statusColor = confirmed ? AppColors.primary : AppColors.textMuted;
+    final units = (record.volumeMl / 450).round();
+    final unitLabel = units == 1 ? 'Unit' : 'Units';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -85,7 +87,7 @@ class DonationRecordCard extends StatelessWidget {
                   style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
                 ),
                 Text(
-                  '${record.type} · ${(record.volumeMl / 450).round()} ${(record.volumeMl / 450).round() == 1 ? 'Unit' : 'Units'} (${record.volumeMl} ml)',
+                  '${record.type} · 1 Unit (${record.volumeMl} ml)',
                   style: AppTextStyles.bodyMedium.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,

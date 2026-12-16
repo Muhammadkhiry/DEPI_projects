@@ -48,6 +48,7 @@ void setupServiceLocator() {
     getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepo>()));
   }
 
+
   if (!getIt.isRegistered<ApiClient>()) {
     getIt.registerLazySingleton<ApiClient>(() => ApiClient());
   }
