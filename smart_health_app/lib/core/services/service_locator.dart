@@ -47,7 +47,10 @@ void setupServiceLocator() {
   if (!getIt.isRegistered<AuthCubit>()) {
     getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepo>()));
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 3718300877b58a15fd7a21c9fd32873c15262f81
 
   if (!getIt.isRegistered<ApiClient>()) {
     getIt.registerLazySingleton<ApiClient>(() => ApiClient());
@@ -65,4 +68,7 @@ void setupServiceLocator() {
     );
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 3718300877b58a15fd7a21c9fd32873c15262f81

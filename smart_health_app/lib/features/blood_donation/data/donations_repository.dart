@@ -1,4 +1,3 @@
-
 import '../../../core/network/api_client.dart';
 import '../presentation/manager/models/donor_models.dart';
 import 'api_mappers.dart';
@@ -23,7 +22,8 @@ class DonationsRepository {
 
     return DonationRecordModel(
       id: '${asInt(j['id'])}',
-      date: DateTime.tryParse('${j['donated_at']}')?.toLocal() ?? DateTime.now(),
+      date:
+          DateTime.tryParse('${j['donated_at']}')?.toLocal() ?? DateTime.now(),
       location: hospital['name'] as String? ?? 'Unknown hospital',
       volumeMl: units * 450,
 

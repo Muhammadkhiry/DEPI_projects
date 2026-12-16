@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/services/auth_session.dart';
+import '../../../../core/services/service_locator.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/app_search_input.dart';
@@ -18,64 +20,7 @@ class HomeView extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Home',
-                    style: AppTextStyles.headlineLarge.copyWith(fontSize: 24),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Notifications',
-                  onPressed: () => context.push('/home/notifications'),
-                  icon: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      const Icon(
-                        Icons.notifications_none_rounded,
-                        color: AppColors.primary,
-                        size: 27,
-                      ),
-                      Positioned(
-                        right: 1,
-                        top: 1,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.secondary,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 5),
-                const CircleAvatar(
-                  radius: 19,
-                  backgroundColor: Color(0xFFD9F3EF),
-                  child: Text(
-                    'SJ',
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            Text(
-              'Good morning, Sarah',
-              style: AppTextStyles.headlineMedium.copyWith(fontSize: 21),
-            ),
-            const SizedBox(height: 5),
-            const Text(
-              'Your health journey starts with one small step.',
-              style: AppTextStyles.bodyMedium,
-            ),
+            _HomeGreetingHeader(session: getIt<AuthSession>()),
             const SizedBox(height: 18),
             AppSearchInput(
               hintText: 'Search doctors, clinics, tests...',
@@ -156,6 +101,100 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HomeGreetingHeader extends StatelessWidget {
+  const _HomeGreetingHeader({required this.session});
+
+  final AuthSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: session,
+      builder: (context, _) {
+        final profileName = session.profile?.name?.trim() ?? '';
+        final greetingName = profileName.isEmpty ? 'there' : profileName;
+        final initials = _profileInitials(profileName);
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Home',
+                    style: AppTextStyles.headlineLarge.copyWith(fontSize: 24),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Notifications',
+                  onPressed: () => context.push('/home/notifications'),
+                  icon: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const Icon(
+                        Icons.notifications_none_rounded,
+                        color: AppColors.primary,
+                        size: 27,
+                      ),
+                      Positioned(
+                        right: 1,
+                        top: 1,
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: const BoxDecoration(
+                            color: AppColors.secondary,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 5),
+                CircleAvatar(
+                  radius: 19,
+                  backgroundColor: const Color(0xFFD9F3EF),
+                  child: Text(
+                    initials,
+                    style: const TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Text(
+              'Good morning, $greetingName',
+              style: AppTextStyles.headlineMedium.copyWith(fontSize: 21),
+            ),
+            const SizedBox(height: 5),
+            const Text(
+              'Your health journey starts with one small step.',
+              style: AppTextStyles.bodyMedium,
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+String _profileInitials(String fullName) {
+  final name = fullName.trim();
+  if (name.isEmpty) return 'U';
+
+  final parts = name.split(RegExp(r'\s+'));
+  final firstInitial = parts.first.substring(0, 1);
+  if (parts.length == 1) return firstInitial.toUpperCase();
+
+  final lastInitial = parts.last.substring(0, 1);
+  return '$firstInitial$lastInitial'.toUpperCase();
 }
 
 class _EmergencyBanner extends StatelessWidget {

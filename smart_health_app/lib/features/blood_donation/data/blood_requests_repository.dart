@@ -1,4 +1,3 @@
-
 import '../../../core/network/api_client.dart';
 import '../presentation/manager/models/blood_request_model.dart';
 import '../presentation/manager/models/request_details_models.dart';
@@ -21,19 +20,22 @@ class BloodRequestsRepository {
     required double latitude,
     required double longitude,
   }) async {
-    final res = await _api.post('blood-requests', body: {
-      'blood_type': bloodType,
-      'no_of_units': units,
-      'urgency': urgency.apiValue,
-      if (notes.isNotEmpty) 'notes': notes,
-      'hospital': {
-        'name': hospitalName,
-        'latitude': latitude,
-        'longitude': longitude,
-     
-        'address_text': ward.isNotEmpty ? ward : hospitalName,
+    final res = await _api.post(
+      'blood-requests',
+      body: {
+        'blood_type': bloodType,
+        'no_of_units': units,
+        'urgency': urgency.apiValue,
+        if (notes.isNotEmpty) 'notes': notes,
+        'hospital': {
+          'name': hospitalName,
+          'latitude': latitude,
+          'longitude': longitude,
+
+          'address_text': ward.isNotEmpty ? ward : hospitalName,
+        },
       },
-    });
+    );
 
     final data = (res as Map)['data'] as Map;
 
@@ -51,32 +53,34 @@ class BloodRequestsRepository {
   }
 
   Future<List<BloodRequestDetails>> getAvailableRequests({String? show}) async {
-    final res = await _api
-        .get('blood-requests', query: {if (show != null) 'show': show});
+    final res = await _api.get(
+      'blood-requests',
+      query: {if (show != null) 'show': show},
+    );
     return _list(res);
   }
-
 
   Future<List<BloodRequestDetails>> getAcceptedRequests() async {
     final res = await _api.get('responses/accepted');
     return _list(res);
   }
 
-
   Future<void> acceptRequest(int id) => _api.post('blood-requests/$id/accept');
-
 
   Future<void> rejectRequest(int id) => _api.post('blood-requests/$id/reject');
 
- 
-  Future<void> donate(int id, {int units = 1}) => _api
-      .post('blood-requests/$id/donate', body: {'no_of_units_donated': units});
+  Future<void> donate(int id, {int units = 1}) => _api.post(
+    'blood-requests/$id/donate',
+    body: {'no_of_units_donated': units},
+  );
 
   List<BloodRequestDetails> _list(dynamic res) {
     final list = (res as Map)['data'] as List;
     return list
-        .map((e) =>
-            bloodRequestDetailsFromJson(Map<String, dynamic>.from(e as Map)))
+        .map(
+          (e) =>
+              bloodRequestDetailsFromJson(Map<String, dynamic>.from(e as Map)),
+        )
         .toList();
   }
 }

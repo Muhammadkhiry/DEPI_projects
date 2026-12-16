@@ -4,19 +4,21 @@ import 'api_config.dart';
 import 'api_exception.dart';
 import 'auth_token_store.dart';
 
-
 /// to [ApiException].
 class ApiClient {
   final Dio _dio;
 
   ApiClient({Dio? dio})
-      : _dio = dio ??
-            Dio(BaseOptions(
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
               baseUrl: ApiConfig.baseUrl,
               connectTimeout: const Duration(seconds: 15),
               receiveTimeout: const Duration(seconds: 20),
               headers: {'Accept': 'application/json'},
-            )) {
+            ),
+          ) {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
