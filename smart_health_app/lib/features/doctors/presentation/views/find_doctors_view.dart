@@ -1,54 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:smart_health_app/core/theme/app_colors.dart';
+import 'package:smart_health_app/core/theme/app_text_styles.dart';
+import 'package:smart_health_app/core/widgets/custom_button.dart';
+import '../../data/doctor_model.dart';
+import '../../data/doctor_repository.dart';
 import 'doctor_details_view.dart';
-
-void main() {
-  runApp(const FindDoctorsApp());
-}
-
-class FindDoctorsApp extends StatelessWidget {
-  const FindDoctorsApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.grey.shade50,
-        primaryColor: Colors.teal.shade800,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal.shade800),
-        useMaterial3: true,
-      ),
-      home: const FindDoctorsScreen(),
-    );
-  }
-}
-
-class Doctor {
-  final String name;
-  final String specialty;
-  final String clinic;
-  final double rating;
-  final int reviews;
-  final double distance;
-  final String schedule;
-  final int fee;
-  final String imageUrl;
-  bool isFavorite;
-
-  Doctor({
-    required this.name,
-    required this.specialty,
-    required this.clinic,
-    required this.rating,
-    required this.reviews,
-    required this.distance,
-    required this.schedule,
-    required this.fee,
-    required this.imageUrl,
-    this.isFavorite = false,
-  });
-}
+import 'my_appointments_view.dart';
 
 class FindDoctorsScreen extends StatefulWidget {
   const FindDoctorsScreen({super.key});
@@ -58,105 +15,18 @@ class FindDoctorsScreen extends StatefulWidget {
 }
 
 class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
-  int _selectedStateIndex = 0;
-  int _selectedNavIndex = 1;
+  final DoctorRepository _repository = DoctorRepository();
   String _searchQuery = '';
   String _selectedSpecialty = 'All Specialties';
   double _minRating = 4.0;
   bool _worksToday = true;
 
-  final List<String> _states = const [
-    'Default',
-    'Skeleton',
-    'Empty',
-    'Error',
-    'Offline',
-  ];
-
-  final List<Doctor> _doctors = [
-    Doctor(
-      name: 'Dr. Sara Ahmed',
-      specialty: 'Cardiologist',
-      clinic: 'Al-Salam Heart Center',
-      rating: 4.8,
-      reviews: 128,
-      distance: 0.8,
-      schedule: 'Sun to Thu · 09:00 to 17:00',
-      fee: 600,
-      imageUrl:
-          'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300',
-      isFavorite: false,
-    ),
-    Doctor(
-      name: 'Dr. Mohamed Amr',
-      specialty: 'Neurologist',
-      clinic: 'Cairo Medical Clinic',
-      rating: 4.9,
-      reviews: 94,
-      distance: 1.4,
-      schedule: 'Sun to Thu · 09:00 to 17:00',
-      fee: 700,
-      imageUrl:
-          'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300',
-      isFavorite: false,
-    ),
-    Doctor(
-      name: 'Dr. Ahmed Mahmoud',
-      specialty: 'Pediatrician',
-      clinic: 'Nile Kids Clinic',
-      rating: 5.0,
-      reviews: 156,
-      distance: 2.1,
-      schedule: 'Sun to Thu · 09:00 to 17:00',
-      fee: 450,
-      imageUrl:
-          'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300',
-      isFavorite: true,
-    ),
-    Doctor(
-      name: 'Dr. Tarek Mansour',
-      specialty: 'Orthopedic Surgeon',
-      clinic: 'Nile Care Hospital',
-      rating: 4.7,
-      reviews: 88,
-      distance: 3.5,
-      schedule: 'Sun to Thu · 09:00 to 17:00',
-      fee: 550,
-      imageUrl:
-          'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300',
-      isFavorite: false,
-    ),
-  ];
-
-  List<Doctor> get _filteredDoctors {
-    return _doctors.where((doc) {
-      final matchesSearch =
-          doc.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          doc.specialty.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          doc.clinic.toLowerCase().contains(_searchQuery.toLowerCase());
-      final matchesSpecialty =
-          _selectedSpecialty == 'All Specialties' ||
-          doc.specialty.toLowerCase().contains(
-            _selectedSpecialty.toLowerCase().substring(0, 4),
-          );
-      final matchesRating = doc.rating >= _minRating;
-      return matchesSearch && matchesSpecialty && matchesRating;
-    }).toList();
-  }
-
-  void _navigateToDetails(Doctor doctor) {
+  void _navigateToDetails(DoctorModel doctor) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => DoctorProfileScreen(
-          name: doctor.name,
-          specialty: doctor.specialty,
-          clinic: doctor.clinic,
-          rating: doctor.rating,
-          fee: doctor.fee,
-          schedule: doctor.schedule,
-          reviewsCount: doctor.reviews,
-          imageUrl: doctor.imageUrl,
+          doctor: doctor,
         ),
       ),
     );
@@ -224,7 +94,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: AppColors.textDark,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -234,13 +104,13 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.teal.shade50,
+                          color: AppColors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           '$activeCount active',
-                          style: TextStyle(
-                            color: Colors.teal.shade800,
+                          style: const TextStyle(
+                            color: AppColors.primary,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -255,10 +125,10 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                             tempWorksToday = false;
                           });
                         },
-                        child: Text(
+                        child: const Text(
                           'Reset',
                           style: TextStyle(
-                            color: Colors.teal.shade800,
+                            color: AppColors.primary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -302,8 +172,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? Colors.teal.shade800
-                                : Colors.blueGrey.shade50,
+                                ? AppColors.primary
+                                : AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Row(
@@ -322,7 +192,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                                 style: TextStyle(
                                   color: isSelected
                                       ? Colors.white
-                                      : Colors.black87,
+                                      : AppColors.textDark,
                                   fontWeight: FontWeight.w500,
                                   fontSize: 13,
                                 ),
@@ -355,8 +225,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? Colors.teal.shade800
-                                : Colors.blueGrey.shade50,
+                                ? AppColors.primary
+                                : AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Row(
@@ -366,7 +236,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                                 style: TextStyle(
                                   color: isSelected
                                       ? Colors.white
-                                      : Colors.black87,
+                                      : AppColors.textDark,
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                 ),
@@ -394,7 +264,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.blueGrey.shade50,
+                      color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
@@ -402,12 +272,12 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Colors.teal.shade50,
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.calendar_today_outlined,
-                            color: Colors.teal.shade800,
+                            color: AppColors.primary,
                             size: 20,
                           ),
                         ),
@@ -436,7 +306,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                         Switch(
                           value: tempWorksToday,
                           activeThumbColor: Colors.white,
-                          activeTrackColor: Colors.teal.shade800,
+                          activeTrackColor: AppColors.primary,
                           onChanged: (val) {
                             setSheetState(() => tempWorksToday = val);
                           },
@@ -444,34 +314,13 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Distance Radius',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        'Max 5 km',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.teal.shade800,
-                        ),
-                      ),
-                    ],
-                  ),
                   const SizedBox(height: 18),
                   SizedBox(
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.teal.shade800,
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -503,29 +352,57 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
     );
   }
 
+  List<DoctorModel> _filterList(List<DoctorModel> doctors) {
+    return doctors.where((doc) {
+      final matchesSearch =
+          doc.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          doc.specialty.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          doc.clinic.toLowerCase().contains(_searchQuery.toLowerCase());
+      final matchesSpecialty =
+          _selectedSpecialty == 'All Specialties' ||
+          doc.specialty.toLowerCase().contains(
+            _selectedSpecialty.toLowerCase().substring(0, 4),
+          );
+      final matchesRating = doc.rating >= _minRating;
+      return matchesSearch && matchesSpecialty && matchesRating;
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final doctors = _filteredDoctors;
-
     return Scaffold(
+      backgroundColor: AppColors.neutralBg,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade50,
+        backgroundColor: AppColors.neutralBg,
         elevation: 0,
+        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Find Doctors',
           style: TextStyle(
-            color: Colors.black87,
+            color: AppColors.textDark,
             fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.calendar_month_outlined, color: AppColors.primary),
+            tooltip: 'My Appointments',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const MyAppointmentsView(),
+                ),
+              );
+            },
+          ),
           Stack(
             children: [
               IconButton(
                 icon: const Icon(
                   Icons.notifications_none_rounded,
-                  color: Colors.black87,
+                  color: AppColors.textDark,
                   size: 26,
                 ),
                 onPressed: () {},
@@ -537,19 +414,19 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(
-                    color: Colors.red,
+                    color: AppColors.secondary,
                     shape: BoxShape.circle,
                   ),
                 ),
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16, left: 4),
+          const Padding(
+            padding: EdgeInsets.only(right: 16, left: 4),
             child: CircleAvatar(
               radius: 18,
-              backgroundColor: Colors.teal.shade800,
-              child: const Icon(
+              backgroundColor: AppColors.primary,
+              child: Icon(
                 Icons.person_outline,
                 color: Colors.white,
                 size: 20,
@@ -558,270 +435,259 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 40,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: _states.length,
-              itemBuilder: (context, index) {
-                final selected = _selectedStateIndex == index;
-                return GestureDetector(
-                  onTap: () => setState(() => _selectedStateIndex = index),
-                  child: Container(
-                    margin: const EdgeInsets.only(right: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: selected ? Colors.white : Colors.transparent,
-                      borderRadius: BorderRadius.circular(20),
+      body: StreamBuilder<List<DoctorModel>>(
+        stream: _repository.getDoctors(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.error_outline, size: 48, color: AppColors.secondary),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Failed to load doctors list',
+                      style: AppTextStyles.bodyLarge,
                     ),
-                    child: Text(
-                      _states[index],
-                      style: TextStyle(
-                        color: selected
-                            ? Colors.teal.shade800
-                            : Colors.grey.shade600,
-                        fontWeight: selected
-                            ? FontWeight.bold
-                            : FontWeight.w500,
-                        fontSize: 13,
-                      ),
+                    const SizedBox(height: 12),
+                    CustomButton(
+                      text: 'Retry',
+                      width: 140,
+                      onPressed: () => setState(() {}),
                     ),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                  ],
+                ),
               ),
-              child: Row(
-                children: [
-                  Icon(Icons.search, color: Colors.grey.shade500),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      onChanged: (val) => setState(() => _searchQuery = val),
-                      decoration: InputDecoration(
-                        hintText: 'Search doctors, specialties, clinics...',
-                        hintStyle: TextStyle(
-                          color: Colors.grey.shade400,
-                          fontSize: 14,
-                        ),
-                        border: InputBorder.none,
-                      ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: _openFilterSheet,
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.teal.shade50,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Icon(
-                        Icons.tune,
-                        color: Colors.teal.shade800,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 36,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                GestureDetector(
-                  onTap: _openFilterSheet,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          _selectedSpecialty == 'All Specialties'
-                              ? 'Specialty'
-                              : _selectedSpecialty,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.keyboard_arrow_down, size: 18),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: _openFilterSheet,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.star, color: Colors.amber, size: 16),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Rating ${_minRating > 0 ? '${_minRating.toStringAsFixed(0)}+' : 'Any'}',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: () => setState(() => _worksToday = !_worksToday),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: _worksToday ? Colors.teal.shade800 : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.access_time,
-                          size: 16,
-                          color: _worksToday ? Colors.white : Colors.black87,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Works today',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                            color: _worksToday ? Colors.white : Colors.black87,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '${doctors.length} doctors found',
-                  style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
+            );
+          }
+
+          final allDoctors = snapshot.data ?? [];
+          final filteredDoctors = _filterList(allDoctors);
+
+          return Column(
+            children: [
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.border),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Icon(Icons.sort, size: 16),
-                      SizedBox(width: 6),
-                      Text(
-                        'Nearest',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                      Icon(Icons.search, color: Colors.grey.shade500),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          onChanged: (val) => setState(() => _searchQuery = val),
+                          decoration: InputDecoration(
+                            hintText: 'Search doctors, specialties, clinics...',
+                            hintStyle: TextStyle(
+                              color: Colors.grey.shade400,
+                              fontSize: 14,
+                            ),
+                            border: InputBorder.none,
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: _openFilterSheet,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.tune,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: doctors.length + 1,
-              itemBuilder: (context, index) {
-                if (index == doctors.length) {
-                  return _buildEmergencyCard();
-                }
-                return _buildDoctorCard(doctors[index]);
-              },
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedNavIndex,
-        onTap: (index) => setState(() => _selectedNavIndex = index),
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: Colors.teal.shade800,
-        unselectedItemColor: Colors.grey.shade600,
-        selectedFontSize: 12,
-        unselectedFontSize: 12,
-        items: [
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.teal.shade50,
-                borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(Icons.calendar_today, color: Colors.teal.shade800),
-            ),
-            label: 'Appts',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.bloodtype_outlined),
-            label: 'Donate',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.folder_shared_outlined),
-            label: 'Records',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
-          ),
-        ],
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 36,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    GestureDetector(
+                      onTap: _openFilterSheet,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              _selectedSpecialty == 'All Specialties'
+                                  ? 'Specialty'
+                                  : _selectedSpecialty,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(Icons.keyboard_arrow_down, size: 18),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: _openFilterSheet,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.star, color: Colors.amber, size: 16),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Rating ${_minRating > 0 ? '${_minRating.toStringAsFixed(0)}+' : 'Any'}',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () => setState(() => _worksToday = !_worksToday),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        decoration: BoxDecoration(
+                          color: _worksToday ? AppColors.primary : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.access_time,
+                              size: 16,
+                              color: _worksToday ? Colors.white : AppColors.textDark,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Works today',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: _worksToday ? Colors.white : AppColors.textDark,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '${filteredDoctors.length} doctors found',
+                      style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.sort, size: 16),
+                          SizedBox(width: 6),
+                          Text(
+                            'Nearest',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Expanded(
+                child: filteredDoctors.isEmpty
+                    ? Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.search_off_rounded, size: 48, color: Colors.grey.shade400),
+                            const SizedBox(height: 12),
+                            const Text(
+                              'No doctors found',
+                              style: AppTextStyles.bodyLarge,
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Try adjusting your search filters',
+                              style: AppTextStyles.bodyMedium,
+                            ),
+                          ],
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: filteredDoctors.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == filteredDoctors.length) {
+                            return _buildEmergencyCard();
+                          }
+                          return _buildDoctorCard(filteredDoctors[index]);
+                        },
+                      ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildDoctorCard(Doctor doctor) {
+  Widget _buildDoctorCard(DoctorModel doctor) {
     return GestureDetector(
       onTap: () => _navigateToDetails(doctor),
       child: Container(
@@ -830,6 +696,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.border),
         ),
         child: Column(
           children: [
@@ -846,8 +713,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                     errorBuilder: (context, error, stackTrace) => Container(
                       width: 64,
                       height: 64,
-                      color: Colors.teal.shade50,
-                      child: Icon(Icons.person, color: Colors.teal.shade800),
+                      color: AppColors.primary.withValues(alpha: 0.1),
+                      child: const Icon(Icons.person, color: AppColors.primary),
                     ),
                   ),
                 ),
@@ -865,6 +732,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
+                                color: AppColors.textDark,
                               ),
                             ),
                           ),
@@ -879,7 +747,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                                   ? Icons.favorite
                                   : Icons.favorite_border,
                               color: doctor.isFavorite
-                                  ? Colors.red.shade700
+                                  ? AppColors.secondary
                                   : Colors.grey.shade500,
                               size: 22,
                             ),
@@ -944,15 +812,15 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.blueGrey.shade50,
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.calendar_today_outlined,
                     size: 15,
-                    color: Colors.teal.shade800,
+                    color: AppColors.primary,
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -975,8 +843,8 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                     children: [
                       TextSpan(
                         text: 'EGP ${doctor.fee}',
-                        style: TextStyle(
-                          color: Colors.teal.shade800,
+                        style: const TextStyle(
+                          color: AppColors.primary,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
@@ -993,7 +861,7 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.teal.shade800,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(
@@ -1031,36 +899,37 @@ class _FindDoctorsScreenState extends State<FindDoctorsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.red.shade50,
+              color: AppColors.secondary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(Icons.emergency, color: Colors.red.shade700, size: 22),
+            child: const Icon(Icons.emergency, color: AppColors.secondary, size: 22),
           ),
           const SizedBox(width: 12),
-          Expanded(
+          const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Emergency situation?',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.textDark),
                 ),
                 Text(
                   'Call fast medical triage',
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
                 ),
               ],
             ),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.shade800,
+              backgroundColor: AppColors.secondary,
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

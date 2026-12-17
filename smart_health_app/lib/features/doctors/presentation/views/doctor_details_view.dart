@@ -1,35 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:smart_health_app/core/theme/app_colors.dart';
+import 'package:smart_health_app/core/theme/app_text_styles.dart';
+import '../../data/doctor_model.dart';
+import 'select_time_slot_view.dart';
 
 class DoctorProfileScreen extends StatefulWidget {
-  final String name;
-  final String specialty;
-  final String clinic;
+  final DoctorModel doctor;
   final String address;
-  final String schedule;
-  final double rating;
-  final int reviewsCount;
   final int experienceYears;
   final String patientsCount;
   final String about;
-  final int fee;
-  final String imageUrl;
   final List<Map<String, String>> reviews;
 
-  const DoctorProfileScreen({
+  DoctorProfileScreen({
     super.key,
-    required this.name,
-    required this.specialty,
-    required this.clinic,
-    required this.rating,
-    required this.fee,
+    required this.doctor,
     this.address = 'Nasr City, Cairo, Egypt',
-    this.schedule = 'Sun to Thu · 09:00 to 17:00',
-    this.reviewsCount = 128,
     this.experienceYears = 12,
     this.patientsCount = '4.8k+',
-    this.about = 'Senior consultant specializing in accurate diagnosis, evidence-based treatment plans, and compassionate follow-up care.',
-    this.imageUrl =
-        'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300',
+    this.about =
+        'Senior consultant specializing in accurate diagnosis, evidence-based treatment plans, and compassionate follow-up care.',
     this.reviews = const [
       {
         'initials': 'TH',
@@ -49,169 +39,109 @@ class DoctorProfileScreen extends StatefulWidget {
 }
 
 class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
-  int _selectedTab = 0;
   bool _isFavorite = false;
   bool _showAllAbout = false;
 
-  final List<String> _tabs = const [
-    'Default',
-    'Loading',
-    'Not Found',
-    'Offline',
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _isFavorite = widget.doctor.isFavorite;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final doc = widget.doctor;
+
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: AppColors.neutralBg,
       appBar: AppBar(
-        backgroundColor: Colors.grey.shade50,
+        backgroundColor: AppColors.neutralBg,
         elevation: 0,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 36,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: _tabs.length,
-              itemBuilder: (context, index) {
-                final selected = _selectedTab == index;
-                return GestureDetector(
-                  onTap: () => setState(() => _selectedTab = index),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Doctor Profile',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => setState(() => _isFavorite = !_isFavorite),
                   child: Container(
-                    margin: const EdgeInsets.only(right: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    alignment: Alignment.center,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
-                      color: selected ? Colors.teal.shade800 : Colors.white,
-                      borderRadius: BorderRadius.circular(18),
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.border),
                     ),
-                    child: Row(
-                      children: [
-                        if (index == 3) ...[
-                          Container(
-                            width: 7,
-                            height: 7,
-                            margin: const EdgeInsets.only(right: 6),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? Colors.white
-                                  : Colors.red.shade700,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ],
-                        Text(
-                          _tabs[index],
-                          style: TextStyle(
-                            color: selected
-                                ? Colors.white
-                                : Colors.grey.shade700,
-                            fontSize: 12,
-                            fontWeight: selected
-                                ? FontWeight.bold
-                                : FontWeight.w500,
-                          ),
-                        ),
-                      ],
+                    child: Icon(
+                      _isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: _isFavorite
+                          ? AppColors.secondary
+                          : AppColors.primary,
+                      size: 20,
                     ),
                   ),
-                );
-              },
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 12),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Doctor Profile',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () => setState(() => _isFavorite = !_isFavorite),
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.grey.shade200),
-                          ),
-                          child: Icon(
-                            _isFavorite
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: _isFavorite
-                                ? Colors.red.shade700
-                                : Colors.teal.shade800,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ],
+            const SizedBox(height: 14),
+            _buildDoctorHeader(doc),
+            const SizedBox(height: 14),
+            _buildStatsRow(doc),
+            const SizedBox(height: 14),
+            _buildAboutSection(),
+            const SizedBox(height: 14),
+            _buildPracticeSection(doc),
+            const SizedBox(height: 14),
+            _buildFeeSection(doc),
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Patient reviews (${doc.reviews})',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
                   ),
-                  const SizedBox(height: 14),
-                  _buildDoctorHeader(),
-                  const SizedBox(height: 14),
-                  _buildStatsRow(),
-                  const SizedBox(height: 14),
-                  _buildAboutSection(),
-                  const SizedBox(height: 14),
-                  _buildPracticeSection(),
-                  const SizedBox(height: 14),
-                  _buildFeeSection(),
-                  const SizedBox(height: 18),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Patient reviews (${widget.reviewsCount})',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      Text(
-                        'See all',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.teal.shade800,
-                        ),
-                      ),
-                    ],
+                ),
+                const Text(
+                  'See all',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
                   ),
-                  const SizedBox(height: 10),
-                  ...widget.reviews.map((item) => _buildReviewCard(item)),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            ...widget.reviews.map((item) => _buildReviewCard(item)),
+          ],
+        ),
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border(top: BorderSide(color: Colors.grey.shade200)),
+          border: Border(top: BorderSide(color: AppColors.border)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -220,23 +150,23 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Consultation fee',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
                 Text(
-                  'EGP ${widget.fee}',
+                  'EGP ${doc.fee}',
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppColors.textDark,
                   ),
                 ),
               ],
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.teal.shade800,
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(
@@ -248,10 +178,10 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                 ),
               ),
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Booking appointment with ${widget.name}'),
-                    backgroundColor: Colors.teal.shade800,
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SelectTimeSlotView(doctor: doc),
                   ),
                 );
               },
@@ -267,13 +197,14 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
     );
   }
 
-  Widget _buildDoctorHeader() {
+  Widget _buildDoctorHeader(DoctorModel doc) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
@@ -282,13 +213,13 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             children: [
               CircleAvatar(
                 radius: 44,
-                backgroundColor: Colors.teal.shade50,
-                backgroundImage: NetworkImage(widget.imageUrl),
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                backgroundImage: NetworkImage(doc.imageUrl),
               ),
               Container(
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: Colors.teal.shade800,
+                  color: AppColors.primary,
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white, width: 2),
                 ),
@@ -298,18 +229,18 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            widget.name,
+            doc.name,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: AppColors.textDark,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            '${widget.specialty} · ${widget.clinic}',
+            '${doc.specialty} · ${doc.clinic}',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+            style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
           ),
           const SizedBox(height: 10),
           Container(
@@ -324,17 +255,17 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                 const Icon(Icons.star, color: Colors.amber, size: 16),
                 const SizedBox(width: 4),
                 Text(
-                  widget.rating.toStringAsFixed(1),
+                  doc.rating.toStringAsFixed(1),
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
-                    color: Colors.black87,
+                    color: AppColors.textDark,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  '(${widget.reviewsCount} reviews)',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  '(${doc.reviews} reviews)',
+                  style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
               ],
             ),
@@ -344,13 +275,13 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
     );
   }
 
-  Widget _buildStatsRow() {
+  Widget _buildStatsRow(DoctorModel doc) {
     return Row(
       children: [
         Expanded(
           child: _buildStatCard(
             icon: Icons.star_border_rounded,
-            value: widget.rating.toStringAsFixed(1),
+            value: doc.rating.toStringAsFixed(1),
             label: 'Rating',
           ),
         ),
@@ -384,23 +315,24 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
-          Icon(icon, color: Colors.teal.shade800, size: 22),
+          Icon(icon, color: AppColors.primary, size: 22),
           const SizedBox(height: 6),
           Text(
             value,
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: AppColors.textDark,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
           ),
         ],
       ),
@@ -414,20 +346,21 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          const Row(
             children: [
-              Icon(Icons.badge_outlined, color: Colors.teal.shade800, size: 20),
-              const SizedBox(width: 8),
-              const Text(
+              Icon(Icons.badge_outlined, color: AppColors.primary, size: 20),
+              SizedBox(width: 8),
+              Text(
                 'About Doctor',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: AppColors.textDark,
                 ),
               ),
             ],
@@ -450,10 +383,10 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             onTap: () => setState(() => _showAllAbout = !_showAllAbout),
             child: Text(
               _showAllAbout ? 'Show less' : 'Read more',
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Colors.teal.shade800,
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -462,31 +395,32 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
     );
   }
 
-  Widget _buildPracticeSection() {
+  Widget _buildPracticeSection(DoctorModel doc) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          const Row(
             children: [
               Icon(
                 Icons.apartment_outlined,
-                color: Colors.teal.shade800,
+                color: AppColors.primary,
                 size: 20,
               ),
-              const SizedBox(width: 8),
-              const Text(
+              SizedBox(width: 8),
+              Text(
                 'Practice & Facility',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: AppColors.textDark,
                 ),
               ),
             ],
@@ -495,9 +429,9 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
+              const Icon(
                 Icons.location_on_outlined,
-                color: Colors.teal.shade800,
+                color: AppColors.primary,
                 size: 18,
               ),
               const SizedBox(width: 8),
@@ -506,19 +440,19 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.clinic,
+                      doc.clinic,
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                        color: AppColors.textDark,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       widget.address,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ],
@@ -529,10 +463,10 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           const SizedBox(height: 10),
           Row(
             children: [
-              Icon(Icons.schedule, color: Colors.teal.shade800, size: 18),
+              const Icon(Icons.schedule, color: AppColors.primary, size: 18),
               const SizedBox(width: 8),
               Text(
-                widget.schedule,
+                doc.schedule,
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
               ),
             ],
@@ -542,14 +476,14 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             height: 120,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.blueGrey.shade50,
+              color: AppColors.neutralBg,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Center(
               child: Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.red.shade700,
+                decoration: const BoxDecoration(
+                  color: AppColors.secondary,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -565,8 +499,8 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             width: double.infinity,
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.teal.shade800,
-                side: BorderSide(color: Colors.grey.shade300),
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.border),
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -585,43 +519,44 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
     );
   }
 
-  Widget _buildFeeSection() {
+  Widget _buildFeeSection(DoctorModel doc) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.teal.shade50,
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.payments_outlined,
-              color: Colors.teal.shade800,
+              color: AppColors.primary,
               size: 22,
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(
+          const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Consultation Fee',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppColors.textDark,
                   ),
                 ),
                 Text(
                   'In-person clinical consultation',
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
               ],
             ),
@@ -630,16 +565,16 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'EGP ${widget.fee}',
-                style: TextStyle(
+                'EGP ${doc.fee}',
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.teal.shade800,
+                  color: AppColors.primary,
                 ),
               ),
-              Text(
+              const Text(
                 '/ visit',
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 11, color: AppColors.textMuted),
               ),
             ],
           ),
@@ -655,6 +590,7 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -663,13 +599,13 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             children: [
               CircleAvatar(
                 radius: 16,
-                backgroundColor: Colors.teal.shade50,
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                 child: Text(
                   review['initials'] ?? 'P',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: Colors.teal.shade800,
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -680,7 +616,7 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppColors.textDark,
                   ),
                 ),
               ),
